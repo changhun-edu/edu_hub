@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학교 연장통 — 학교 업무를 바꾼 웹사이트</title>
-<meta name="description" content="학교 연장통 — 초등학교 교감이 바이브 코딩으로 만들어 학교에서 실제로 쓰는 웹 도구 49개 모음. 휴가·휴직·복무 확인부터 반편성, 시간표, 연수, 생활지도까지 링크 하나로 바로 씁니다.">
+<meta name="description" content="학교 연장통 — 초등학교 교감이 바이브 코딩으로 만들어 학교에서 실제로 쓰는 웹 도구 51개 모음. 휴가·휴직·복무 확인부터 반편성, 시간표, 연수, 생활지도까지 링크 하나로 바로 씁니다.">
 <meta name="keywords" content="학교 연장통, 바이브 코딩, 학교 업무, 교사 업무 도구, 초등학교, 교감, 반편성, 휴가, 휴직, 연수, 생활지도, 학급회의, 학생자치">
 <meta name="author" content="최창훈">
 <meta property="og:title" content="학교 연장통 — 학교 업무를 바꾼 웹사이트">
@@ -69,16 +69,45 @@ a{color:inherit;}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.6vw,50px);line-height:1.3;letter-spacing:-.035em;margin:0 0 var(--s3);max-width:10.5em;}
 .hero p.lede{margin:0 0 var(--s5);color:var(--muted);font-size:14.5px;}
 
-.searchrow{position:relative;max-width:520px;}
-.searchrow input{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);padding:var(--s4) var(--s7) var(--s4) var(--s4);background:#fff;border:1.5px solid var(--line-strong);border-radius:3px;}
+/* 길잡이 창: 묻는 자리이자 찾는 자리 */
+.guide{max-width:560px;margin:0 0 var(--s4);}
+.g-top{display:flex;align-items:flex-end;gap:10px;margin:0 0 10px;}
+.g-ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;}
+.g-ic svg{width:28px;height:28px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.g-ic svg .b{fill:var(--new);stroke:var(--new);}
+.g-say{min-width:0;}
+.g-say h2{margin:0 0 5px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em;}
+.g-bub{display:inline-block;margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;border-bottom-left-radius:3px;padding:8px 13px;font-size:14px;line-height:1.5;color:var(--ink);word-break:keep-all;}
+.g-send{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:19px;font-weight:700;cursor:pointer;}
+.g-send:hover{background:var(--new);}
+.g-ex{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;}
+.g-ex .lb{font-size:12.5px;color:var(--muted);margin-right:2px;}
+.g-ex button{font-family:var(--sans);font-size:13px;padding:6px 11px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);border-radius:999px;border-bottom-right-radius:3px;cursor:pointer;}
+.g-ex button:hover,.g-ex button:focus-visible{background:var(--ink);border-color:var(--ink);color:#fff;}
+.g-note{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.55;}
+.g-ans{margin:var(--s4) 0 0;padding:12px 0 0;border-top:1px solid var(--line);}
+.g-ans[hidden]{display:none;}
+.g-bar{display:flex;align-items:center;gap:4px;margin:0 0 10px;}
+.g-bt{flex:1;font-size:12.5px;font-weight:700;color:var(--muted);}
+.g-bar button{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);background:none;border:1px solid transparent;border-radius:3px;padding:4px 8px;cursor:pointer;}
+.g-bar button:hover{border-color:var(--line-strong);background:#fff;}
+.g-ans.folded .g-log{display:none;}
+.g-log{display:flex;flex-direction:column;gap:10px;}
+.turn{display:flex;flex-direction:column;gap:10px;}
+.turn.old > *{display:none;}
+.turn.old > :first-child{display:block;align-self:flex-end;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.55;cursor:pointer;font-size:13px;padding:6px 11px;}
+.turn.old > :first-child:hover{opacity:.85;}
+.hero.answered #monthly{display:none;}
+.searchrow{position:relative;max-width:560px;}
+.searchrow input{width:100%;font-family:var(--sans);font-size:16px;color:var(--ink);padding:var(--s4) 58px var(--s4) 20px;background:#fff;border:1.5px solid var(--line-strong);border-radius:999px;}
 .searchrow input::placeholder{color:#9aa39d;}
 .searchrow input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(22,32,46,.09);}
-.clearbtn{position:absolute;right:var(--s2);top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;border-radius:50%;display:none;}
+.clearbtn{position:absolute;right:52px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;border-radius:50%;display:none;}
 .clearbtn:hover{background:var(--paper);color:var(--ink);}
-.qcount{position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#fff;background:var(--ink);padding:3px 9px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;}
+.qcount{position:absolute;right:92px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:700;color:#fff;background:var(--ink);padding:3px 9px;border-radius:999px;pointer-events:none;display:none;white-space:nowrap;}
 .qcount.on{display:block;}
 .qcount.zero{background:var(--new);}
-.searchrow input.hasq{padding-right:104px;}
+.searchrow input.hasq{padding-right:150px;}
 .searchrow input::-webkit-search-cancel-button{-webkit-appearance:none;display:none;}
 .clearbtn.on{display:block;}
 
@@ -227,13 +256,7 @@ a{color:inherit;}
 
 .notes{border-top:1px solid var(--line);padding:var(--s7) 0 var(--s5);}
 .notes h2{font-family:var(--serif);font-size:22px;font-weight:700;margin:0 0 var(--s5);}
-.notelist{display:grid;gap:var(--s5);}
-@media(min-width:760px){.notelist{grid-template-columns:1fr 1fr;gap:var(--s6) var(--s7);}}
-.notelist>div{border-radius:3px;}
-.notelist>div.flash{animation:noteFlash 1.1s ease-in-out 2;}
 @keyframes noteFlash{0%,100%{background:transparent;box-shadow:0 0 0 12px transparent;}45%{background:var(--c2t);box-shadow:0 0 0 12px var(--c2t);}}
-.notelist p+p{margin-top:var(--s2);}
-.notelist p b{color:var(--ink-soft);font-weight:600;}
 .nlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3);}
 .nlinks button{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);background:#fff;border:1px solid var(--line-strong);border-radius:999px;padding:5px 11px;cursor:pointer;line-height:1.4;}
 .nlinks button:hover{border-color:var(--ink);color:var(--ink);}
@@ -248,8 +271,6 @@ a{color:inherit;}
 #backnotes.on{opacity:1;transform:translateY(0);pointer-events:auto;}
 #backnotes:hover{background:#26334a;}
 @media print{#backnotes{display:none !important;}}
-.notelist h3{font-size:14.5px;margin:0 0 var(--s2);font-weight:600;}
-.notelist p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.8;}
 footer{border-top:1px solid var(--line);padding:var(--s5) 0 var(--s8);color:var(--muted);font-size:13px;}
 footer .fr{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;align-items:center;}
 footer .linkbtn{font-family:inherit;font-size:13px;background:none;border:0;color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:var(--s2) 0;}
@@ -280,15 +301,7 @@ footer .linkbtn:hover{color:var(--ink);}
 #chatbtn:hover{transform:translateY(-2px);}
 #chatbtn .cb-i{width:26px;height:26px;border-radius:50%;background:var(--new);display:flex;align-items:center;justify-content:center;font-size:15px;}
 #chatbtn.hide{display:none;}
-#chat{position:fixed;right:var(--s4);bottom:var(--s4);z-index:90;width:380px;max-width:calc(100vw - 32px);height:min(600px,calc(100vh - 96px));
-  display:flex;flex-direction:column;background:#fff;border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 18px 50px rgba(22,32,46,.25);overflow:hidden;}
-#chat[hidden]{display:none;}
-.ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 14px 12px 16px;background:var(--ink);color:#fff;}
-.ch-head h2{margin:0;font-family:var(--serif);font-size:18px;font-weight:700;}
-.ch-head p{margin:2px 0 0;font-size:12.5px;color:rgba(255,255,255,.72);}
-.ch-x{width:34px;height:34px;border:0;background:transparent;color:#fff;font-size:22px;cursor:pointer;border-radius:50%;}
-.ch-x:hover{background:rgba(255,255,255,.12);}
-.ch-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--paper);}
+#chatbtn .cb-i svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .msg{max-width:88%;font-size:14px;line-height:1.55;padding:9px 12px;border-radius:12px;word-break:keep-all;}
 .msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-top-left-radius:3px;color:var(--ink);}
 .msg.me{align-self:flex-end;background:var(--ink);color:#fff;border-top-right-radius:3px;}
@@ -307,18 +320,13 @@ footer .linkbtn:hover{color:var(--ink);}
 .ch-card .cc-a button{background:#fff;color:var(--ink);border:1px solid var(--line-strong);}
 .ch-card.main{background:var(--kl);}
 .ch-card .cc-f{margin:-4px 0 8px;font-size:12px;color:var(--muted);}
-.ch-in{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line);background:#fff;}
-.ch-in input{flex:1;min-width:0;font-family:var(--sans);font-size:16px;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:999px;}
-.ch-in input:focus{outline:none;border-color:var(--ink);}
-.ch-in button{width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;font-weight:700;cursor:pointer;}
-.ch-note{margin:0;padding:0 12px 10px;font-size:11.5px;color:var(--muted);line-height:1.5;background:#fff;}
 @media(max-width:599px){
   #chatbtn .cb-t{display:none;}
   #chatbtn{padding:10px;}
   #chatbtn .cb-i{width:30px;height:30px;font-size:17px;}
-  #chat{inset:0;width:auto;max-width:none;height:auto;border-radius:0;border:0;}
+  #chatbtn .cb-i svg{width:18px;height:18px;}
 }
-@media print{#chatbtn,#chat{display:none !important;}}
+@media print{#chatbtn{display:none !important;}}
 
 #visits{margin-left:6px;}
 #visits::before{content:"· ";}
@@ -356,7 +364,7 @@ footer{padding-bottom:calc(var(--s8) + 24px);}
 
 @media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;}}
 @media print{
-  .topbar,.searchrow,.chips,.monthly,.maptoggle,.mapbox,.acts,.modal,#toast,.notes,.pending,.resultbar{display:none !important;}
+  .topbar,.guide,.searchrow,.chips,.monthly,.maptoggle,.mapbox,.acts,.modal,#toast,.notes,.pending,.resultbar{display:none !important;}
   body{background:none;} .below,.part{background:none !important;}
   #progress{display:none !important;}
   .item{break-inside:avoid;cursor:auto;}
@@ -522,11 +530,7 @@ a.mcard{text-decoration:none;color:inherit;}
 @media(max-width:560px){.sttbl .opt{display:none;}}
 
 /* 이용 안내: 네 묶음 카드 + 꼭 알아 둘 것 */
-.nsec{display:flex;align-items:center;gap:var(--s2);font-size:16px !important;font-weight:700 !important;margin:0 0 var(--s4) !important;color:var(--ink);}
-.nsec .no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;}
 .howto{border-bottom:0 !important;padding-bottom:0 !important;}
-.howgrid{display:grid;gap:var(--s3);grid-template-columns:1fr;}
-@media(min-width:600px){.howgrid{grid-template-columns:1fr 1fr;}}
 .hcard{background:#fff;border:1px solid var(--line);border-top:3px solid var(--k);border-radius:3px;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);min-width:0;}
 .hh{display:flex;gap:var(--s3);align-items:center;}
 .hh b{display:block;font-size:15.5px;color:var(--ink);font-weight:700;}
@@ -541,7 +545,8 @@ a.mcard{text-decoration:none;color:inherit;}
 kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:#fff;margin-right:2px;}
 .hdemo{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-family:var(--sans);cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:9px 11px;min-height:40px;color:var(--ink);font-size:13.5px;}
 .hdemo:hover{border-color:var(--k);}
-.hsearch svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;}
+.hsearch{background:#fff;border:1.5px solid var(--line-strong);border-radius:999px;padding:5px 5px 5px 16px;}
+.hsearch .hsend{margin-left:auto;flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 .hdemo .cur{display:inline-block;width:1.5px;height:1.05em;background:var(--ink);margin-left:-6px;animation:hcur 1s steps(2) infinite;}
 @keyframes hcur{50%{opacity:0;}}
 .hchat{flex-direction:column;align-items:stretch;gap:6px;}
@@ -551,19 +556,26 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
 .hchat .bub.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink-soft);border-bottom-left-radius:3px;}
 .hcard .nlinks{margin-top:0;}
 .must{margin-top:var(--s7);}
+.nh{font-size:16px;font-weight:700;margin:var(--s6) 0 var(--s3);color:var(--ink);}
+.nmust{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.nmust li{display:flex;align-items:center;gap:12px;border-radius:3px;}
+.nmust li p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);}
+.nmust li b{color:var(--ink);font-weight:700;}
+.nmust li.flash{animation:noteFlash 1.1s ease-in-out 2;}
+.nmore{margin-top:var(--s4);}
+.nmore summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-soft);list-style:none;display:inline-flex;gap:4px;}
+.nmore summary::-webkit-details-marker{display:none;}
+.nmore summary::after{content:"▾";}
+.nmore[open] summary::after{content:"▴";}
+.nmb{display:grid;gap:var(--s4);margin-top:var(--s3);}
+@media(min-width:760px){.nmb{grid-template-columns:repeat(3,1fr);gap:var(--s5);}}
+.nmb h4{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--ink);}
+.nmb p{margin:0 0 6px;font-size:13px;line-height:1.75;color:var(--muted);}
+.nmb p b{color:var(--ink-soft);font-weight:600;}
 .mcard{background:#fff;border:1px solid var(--line);border-left:3px solid var(--k);border-radius:3px !important;padding:var(--s4);}
-.mh{display:flex;gap:var(--s3);align-items:flex-start;}
-.mh b{display:block;font-size:15.5px;color:var(--ink) !important;font-weight:700 !important;margin-bottom:2px;}
-.mh span{font-size:13.5px;color:var(--muted);line-height:1.6;}
 .srcchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:var(--s3);}
 .srcchips .lb{font-size:12px;color:var(--muted);align-self:center;margin-right:2px;}
 .srcchips i{font-style:normal;font-size:12px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:2px 8px;}
-.mcard details{margin-top:var(--s3);}
-.mcard summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--ink-soft);list-style:none;display:inline-flex;gap:4px;}
-.mcard summary::-webkit-details-marker{display:none;}
-.mcard summary::after{content:"▾";}
-.mcard details[open] summary::after{content:"▴";}
-.mcard details p{margin-top:var(--s2) !important;}
 
 .htiles{display:grid !important;grid-template-columns:repeat(6,1fr);gap:3px;padding:8px !important;}
 @media(max-width:600px){.htiles{grid-template-columns:repeat(4,1fr);}}
@@ -572,8 +584,8 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
 .hshare span{font-size:12.5px;color:var(--muted);line-height:1.5;}
 .hshare b{color:var(--ink);font-weight:600;}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "학교 연장통", "alternateName": ["학교 연장통 — 학교 업무를 바꾼 웹사이트", "바이브 코딩 학교 웹사이트 모음"], "url": "https://edu-hub-alpha-ten.vercel.app/", "description": "초등학교 교감이 바이브 코딩으로 만든 학교 업무용 웹 도구 49개 모음. 휴가·휴직·복무 확인, 반편성, 시간표, 연수, 생활지도까지 링크 하나로 바로 씁니다.", "inLanguage": "ko", "author": {"@type": "Person", "name": "최창훈", "jobTitle": "초등학교 교감"}, "keywords": "학교 연장통, 바이브 코딩, 학교 업무, 교사 웹 도구, 초등학교, 교감, 반편성, 휴가, 휴직, 연수, 생활지도, 학급회의, 학생자치"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "학교 연장통 도구 목록", "numberOfItems": 50, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "교육공무원 복무 한눈에", "description": "초과근무 인정 시간, 출장 구분과 이동시간, 41조 연수, 결재라인까지 헷갈리는 복무를 그림과 계산기로 바로 확인합니다. 영어회화전문강사·원어민 영어보조교사의 방학 복무, 연가·유급휴가, 국외여행 신청 기한도 함께 안내합니다.", "url": "https://attendance-six-liard.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "외부강의·겸직 가능 여부 확인", "description": "신고 대상인지 겸직 허가 대상인지, 몇 가지 질문에 답하면 스스로 가려낼 수 있습니다.", "url": "https://external-lecture.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "교원 휴가 종류와 일수 확인", "description": "연가·병가·공가·경조사 등 열세 가지 휴가를 조건과 일수까지 한 화면에서 확인합니다.", "url": "https://leave-of-absence-nu.vercel.app/"}, {"@type": "ListItem", "name": "휴직 한눈에", "description": "육아·질병·가족돌봄·유학 등 교육공무원 휴직 14종의 요건, 기간, 보수, 경력·승급을 한눈에 비교합니다. 상황을 고르거나 검색하면 맞는 휴직을 찾아 주고, 육아휴직수당·질병휴직 봉급·남은 휴직 기간을 계산하며, 서류 제출부터 복귀 신고까지 일정을 캘린더로 내보냅니다.", "url": "https://leave-blue-nu.vercel.app/", "position": 4}, {"@type": "ListItem", "position": 5, "name": "보결 배정하기", "description": "빈 시간과 담당 시수를 함께 보며 보결을 고르게 나눠 배정합니다.", "url": "https://substitute-assignment-yiix.vercel.app/"}, {"@type": "ListItem", "position": 6, "name": "방학 중 비근무 직종 근무일수 계산", "description": "달력에서 근무일을 고르면 연간 근무일수와 주휴 유급 여부가 자동으로 계산됩니다.", "url": "https://calculation-of-paid-vacation-days.vercel.app/"}, {"@type": "ListItem", "position": 7, "name": "반별 시간표 짜기", "description": "전담 시간과 학년 시수를 맞춰 가며 시간표를 짜고, 충돌을 바로 잡아 줍니다.", "url": "https://elementary-class-timetable.vercel.app/"}, {"@type": "ListItem", "position": 8, "name": "자율연수비 정산하기", "description": "연수 그룹과 명단을 만들고 지출을 입력하면 정산표가 엑셀로 나옵니다.", "url": "https://training-fee-manager.vercel.app/"}, {"@type": "ListItem", "position": 9, "name": "학부모 법정 의무교육 안내", "description": "해마다 인쇄해 보내던 열여섯 가지 법정 교육을 링크 하나로 대신합니다.", "url": "https://parent-education-zeta.vercel.app/"}, {"@type": "ListItem", "position": 10, "name": "월중·주간계획 자동으로 만들기", "description": "한 번 입력한 일정이 월중계획과 주간계획으로 함께 만들어지는 구글 시트 자동화입니다.", "url": "https://monthly-plan-theta.vercel.app/"}, {"@type": "ListItem", "position": 11, "name": "공문·회의록 작성 가이드", "description": "공문과 회의록 쓰는 법을 예시로 익히고, 스물아홉 문항으로 스스로 점검합니다.", "url": "https://official-document.vercel.app/"}, {"@type": "ListItem", "position": 12, "name": "업무 인수인계 노트 만들기", "description": "월별로 하는 일을 적어 두면 파일 하나로 후임자에게 그대로 넘길 수 있습니다.", "url": "https://handover-pi.vercel.app/"}, {"@type": "ListItem", "position": 13, "name": "단체 음료 주문 취합", "description": "각자 고른 음료가 자동으로 취합되고, 카페에 넘길 주문서가 정리되어 나옵니다.", "url": "https://cafe-order-xi.vercel.app/"}, {"@type": "ListItem", "position": 14, "name": "교내 인사 내규 점검하고 만들기", "description": "우리 학교 내규를 올리면 빠진 조항과 서로 어긋나는 조항을 찾아 고칠 문장까지 정리해 줍니다. 참고안을 바탕으로 새 내규를 만들고, 학급 감축·부장 미달 같은 상황을 검색하면 해당 조항을 바로 찾아 줍니다. 부장 임용 절차도 안내합니다.", "url": "https://personnel-regulations.vercel.app/"}, {"@type": "ListItem", "position": 15, "name": "업무분장 한눈에", "description": "표준안을 보고 협의해 우리 학교 안을 만들고, 작년 분장표(.hwpx)와 비교해 빠진 업무와 담당이 다른 업무를 찾습니다. 갈등 조정 절차와 근거도 담았습니다.", "url": "https://division-of-work.vercel.app/"}, {"@type": "ListItem", "position": 16, "name": "교감 자격연수 점수 계산과 진로 설계", "description": "경력·연수·가산점을 넣으면 지금 서류 점수와 기준점까지 남은 점수를 보여 주고, 앞으로 몇 년 뒤 닿을지 시뮬레이션합니다.", "url": "https://careerplanning.vercel.app/"}, {"@type": "ListItem", "position": 17, "name": "학적 한눈에", "description": "입학·전학·유예·정원 외 관리까지, 상황을 고르거나 문장으로 물으면 처리 순서와 서류, 나이스 메뉴를 바로 찾아 줍니다.", "url": "https://academic-records-rosy.vercel.app/"}, {"@type": "ListItem", "position": 18, "name": "외국 국적 학생 학적 처리 안내", "description": "입교 상담부터 아포스티유, 학적 처리까지 순서대로 짚어 줍니다.", "url": "https://academic-record-management-for-fore.vercel.app/"}, {"@type": "ListItem", "position": 19, "name": "교육활동 침해 판별과 대응 절차", "description": "있었던 일을 고르면 해당할 수 있는 침해 유형과 지금 할 일을 알려 주고, 담당자에게는 단계별 처리 절차와 기한을 안내합니다.", "url": "https://protection-of-educational-activitie-blond.vercel.app/"}, {"@type": "ListItem", "position": 20, "name": "학교 안전·긴급사항 대응 절차", "description": "응급환자 이송, 중대재해, 비상연락망까지 급할 때 열어 보는 절차를 모았습니다.", "url": "https://emergency-fh5s.vercel.app/"}, {"@type": "ListItem", "position": 21, "name": "옆 학교는?", "description": "업무 갈등이나 공문 핑퐁처럼 학교마다 판단이 갈리는 안건을 올리면, 전국 초등학교가 학교별 1표로 판단과 이유를 남기고 해마다 기록이 쌓입니다. 로그인 없이 학교만 고르면 참여합니다.", "url": "https://survey-rho-drab.vercel.app/"}, {"@type": "ListItem", "position": 22, "name": "전보 한눈에", "description": "광주 동·서부교육지원청 초등 교사를 위한 비공식 전보 안내입니다. 지도에서 집 근처·학급 수·혁신학교·인사특구·농촌학교 같은 조건으로 희망학교 10곳과 인사구역 순서를 고르면 희망 내신 엑셀을 바로 만들어 줍니다. 서열·동점자 순위, 전보 유예, 연령대 배치, 2027 달라진 점, 교감·특수·비교과 안내까지 담았고, 입력한 정보는 서버로 보내지 않습니다.", "url": "https://transfer-pied-three.vercel.app/"}, {"@type": "ListItem", "name": "학교운영위원회 한눈에", "description": "처음 위원이 된 학부모부터 업무 담당자까지 함께 보는 학교운영위원회(학운위) 안내입니다. 이 시기에 올라올 안건을 달마다 안건지로 점검하고, 위원 정수·구성비와 학부모·교원·지역위원 선출, 7일 전 소집 공고, 의견수렴, 정족수와 표결, 회의록 공개까지 그림으로 정리했습니다. 공고 기한·위원 정수 계산기, 심의 후 변경 처리 판별기, 묻고 답하기 199문항 검색을 담았습니다(비공식).", "url": "https://school-governance-committe.vercel.app/", "position": 23}, {"@type": "ListItem", "name": "학교회계 한눈에", "description": "예산을 처음 맡은 선생님과 교장·교감이 함께 보는 학교회계 안내입니다. 돈의 흐름 지도와 예산 시계로 학교 예산이 어디서 와서 어디로 가는지, 1년 중 지금 무엇을 할 때인지 그림으로 보여 줍니다. 예산요구서 산출기초부터 품의·검수·정산까지 선생님과 행정실이 할 일을 나눠 정리했고, 전용·이용·추경·성립전예산·이월을 가려 주는 판별기, 강사수당·출장여비·업무추진비 한도·위원회 수당 계산기, 잉여금 계산기, 용어사전을 담았습니다(2027 전남광주 지침 예시, 비공식).", "url": "https://school-accounting-seven.vercel.app/", "position": 24}, {"@type": "ListItem", "name": "출결 한눈에", "description": "결석 사유를 말하듯 검색하면 출석인정·질병·기타·미인정 중 무엇인지, 어떤 서류를 언제까지 내야 하는지, 생활기록부에 어떻게 남는지 한 화면에서 답합니다. 학부모와 담임이 같은 화면을 봅니다.", "url": "https://stattendance.vercel.app/", "position": 25}, {"@type": "ListItem", "position": 26, "name": "교외체험학습 신청기한 계산", "description": "휴일을 빼고 신청 기한을 계산해 주고, 사유가 적절한지도 스스로 확인합니다.", "url": "https://educational-travel.vercel.app/"}, {"@type": "ListItem", "position": 27, "name": "미인정결석 학생 업무 처리 안내", "description": "담임·업무 담당자·관리자를 고르면 결석 당일부터 NEIS 등록, 매월 확인, 복귀 보고까지 내 차례의 일을 순서대로 보여 줍니다.", "url": "https://unexcused-absence-sage.vercel.app/"}, {"@type": "ListItem", "position": 28, "name": "감염병 등교중지·출석인정 확인", "description": "병명을 찾으면 등교 중지 기간과 출석 인정 절차를 학부모가 바로 확인할 수 있습니다.", "url": "https://infectious-diseases.vercel.app/"}, {"@type": "ListItem", "position": 29, "name": "야외활동 가능 여부 확인", "description": "지금 우리 지역 수치로 야외 활동이 가능한지, 자제인지, 금지인지 한 줄로 답합니다.", "url": "https://fine-dust-heat-wave.vercel.app/"}, {"@type": "ListItem", "name": "학급회의 한눈에", "description": "1~2·3~4·5~6학년 학년군마다 다른 학급회의 순서와 사회자·의장 대본을 안내하고, 교실 TV에 띄우는 진행 모드(타이머·그림 카드·스티커 투표)로 그대로 이끕니다. 전교학생회의 진행, 결정 방법 16가지, 달마다 안건, 회의 기록 양식까지 담았습니다.", "url": "https://class-meeting-ashy.vercel.app/", "position": 30}, {"@type": "ListItem", "position": 31, "name": "해냄 보물상자", "description": "학생이 2022 개정 교육과정 성취기준에서 스스로 목표를 고르고, 보호자 확인과 선생님 인증을 모아 한 해 동안 쌓아 갑니다.", "url": "https://growth-opal.vercel.app/"}, {"@type": "ListItem", "position": 32, "name": "AI 시대 수업·평가 한눈에", "description": "AI가 답을 대신 써 주는 시대에 무엇을 가르치고 어떻게 평가할지 정리하고, 가상 학생 답안 35개로 서술형·AI 대화 기록 채점과 피드백을 연습하는 교사용 안내입니다.", "url": "https://classevaluation.vercel.app/"}, {"@type": "ListItem", "position": 33, "name": "생활기록부·통지표 문장 쓰기", "description": "생활통지표·생활기록부를 어떻게 쓰는지 기재 요령과 예시 문장으로 자세히 안내하고, 수업 중 관찰 기록을 문장으로 옮기도록 돕습니다.", "url": "https://student-record-seven.vercel.app/"}, {"@type": "ListItem", "name": "학생부 점검 한눈에", "description": "나이스에서 PDF로 저장한 학교생활기록부(생기부)나 생활통지표를 올리면, 그해 기재요령과 이번 학기 통지 항목으로 읽어 고칠 곳과 근거를 짚어 줍니다. 파일은 기기 밖으로 나가지 않습니다.", "url": "https://student-record-review.vercel.app/", "position": 34}, {"@type": "ListItem", "position": 35, "name": "반편성하기", "description": "성적·성별·관계 조건을 놓고 여러 안을 만들어 보며 협의 자리에서 함께 결정합니다.", "url": "https://class-assignment-ruddy.vercel.app/"}, {"@type": "ListItem", "position": 36, "name": "신입생 반편성하기", "description": "예비소집 면접 기록을 모아 신입생 반을 나누고 명렬표까지 정리합니다.", "url": "https://freshman-class-assignment-nmos.vercel.app/"}, {"@type": "ListItem", "position": 37, "name": "청렴 연수 방탈출 게임", "description": "청탁금지법과 갑질 예방을 방탈출 게임으로 풀어 가는 참여형 연수입니다.", "url": "https://integrity-henna.vercel.app/"}, {"@type": "ListItem", "position": 38, "name": "교육활동보호 법률 용어 익히기", "description": "교육활동 침해와 관련된 법률 용어를 읽고, 열 문항 퀴즈로 확인합니다.", "url": "https://protection-of-educational-activitie.vercel.app/"}, {"@type": "ListItem", "position": 39, "name": "교육활동 침해 사안 대응 익히기", "description": "실제 상황을 놓고 어디까지가 침해인지, 무엇부터 해야 하는지 따라가 봅니다.", "url": "https://protection-of-educational-activitie-three.vercel.app/"}, {"@type": "ListItem", "position": 40, "name": "내 수업 성장 지도", "description": "스물네 가지 수업 장면에서 지금 내 모습을 고르면, 여섯 영역의 성장 지도와 다음 한 걸음을 보여 줍니다.", "url": "https://teaching-competency.vercel.app/"}, {"@type": "ListItem", "position": 41, "name": "AI·디지털 교육 역량 진단", "description": "스물한 개 문항에 답하면 일곱 가지 역량의 성장 리포트와 이번 주 실천 미션을 보여 줍니다.", "url": "https://ai-digital-literacy.vercel.app/"}, {"@type": "ListItem", "position": 42, "name": "바이브 코딩 연수 길잡이", "description": "생성형 AI로 학교 업무용 웹사이트를 만들어 배포하는 연수를 2차시부터 15차시까지 단계별로 안내합니다.", "url": "https://vibecoding-zeta-seven.vercel.app/"}, {"@type": "ListItem", "position": 43, "name": "학급규칙 세우기 수업 준비", "description": "학급 규칙을 학생들과 함께 정하는 수업을 준비하고, 미리 연습해 볼 수 있습니다.", "url": "https://class-rules.vercel.app/"}, {"@type": "ListItem", "position": 44, "name": "교우관계 설문과 관계도 그리기", "description": "학년군별 설문으로 교우 관계를 모아 관계도와 리포트로 보여 줍니다.", "url": "https://sociogram-hazel.vercel.app/"}, {"@type": "ListItem", "position": 45, "name": "나 전달법 배우고 연습하기", "description": "나 전달법을 단계로 배우고 서른 가지 상황으로 연습한 뒤 골든벨로 확인합니다.", "url": "https://i-message-nine.vercel.app/"}, {"@type": "ListItem", "position": 46, "name": "도전행동 생활지도 가이드", "description": "도전 행동을 만났을 때 무엇을 먼저 하고 무엇을 하지 말아야 하는지 안내합니다. 2026 생활지도 고시 해설(분리·제지·소지품 조사·훈계 과제·이의제기)을 담았고, 사이트 안에서 궁금한 말로 바로 찾을 수 있습니다.", "url": "https://school-guidance-plus.vercel.app/"}, {"@type": "ListItem", "position": 47, "name": "학부모 상담 준비와 연습", "description": "학부모 상담의 흐름을 익히고, 어려운 장면을 미리 연습해 볼 수 있습니다.", "url": "https://parent-consultation-training.vercel.app/"}, {"@type": "ListItem", "position": 48, "name": "상담과 민원 구분하기", "description": "상담과 민원의 경계를 사례로 구분하고, 민원으로 넘어갔을 때의 절차를 안내합니다.", "url": "https://consultation-complaints.vercel.app/"}, {"@type": "ListItem", "position": 49, "name": "학교폭력 사안 처리 절차", "description": "학부모 눈높이로 학교폭력 신고부터 심의·이의신청까지의 절차와 기한, 분리·보호조치, 가해학생 조치와 학생부 기재를 피해·가해·목격 학생 보호자 입장별로 안내합니다. 사이트 안에서 궁금한 말로 바로 찾을 수 있고, 교직원이 학부모에게 안내할 때도 씁니다.", "url": "https://school-violence-alpha.vercel.app/"}, {"@type": "ListItem", "position": 50, "name": "학교보안 한눈에", "description": "USB·CCTV·사진 게시·외부인 출입까지 85가지 상황을 ⭕·⚠️·❌로 바로 판별하고, 분실·유출·계정 탈취·수상한 외부인 같은 사고가 나면 대응 순서를 안내합니다. 담당자는 이번 달 할 일 타임라인, 업무 절차 31가지, 관리대장·확인서·점검표 양식, CCTV 열람 도우미와 공사 절차 판단, 보안업무 추진계획 만들기를 한곳에서 씁니다. 2026.12.1 저장매체 지침, 2026.9.11 CCTV 필수 설치 장소, 외부인 출입 관리 가이드라인을 반영했습니다(비공식, 입력 내용은 서버로 보내지 않음).", "url": "https://school-security-glance.vercel.app/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "학교 연장통", "alternateName": ["학교 연장통 — 학교 업무를 바꾼 웹사이트", "바이브 코딩 학교 웹사이트 모음"], "url": "https://edu-hub-alpha-ten.vercel.app/", "description": "초등학교 교감이 바이브 코딩으로 만든 학교 업무용 웹 도구 51개 모음. 휴가·휴직·복무 확인, 반편성, 시간표, 연수, 생활지도까지 링크 하나로 바로 씁니다.", "inLanguage": "ko", "author": {"@type": "Person", "name": "최창훈", "jobTitle": "초등학교 교감"}, "keywords": "학교 연장통, 바이브 코딩, 학교 업무, 교사 웹 도구, 초등학교, 교감, 반편성, 휴가, 휴직, 연수, 생활지도, 학급회의, 학생자치"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "학교 연장통 도구 목록", "numberOfItems": 51, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "교육공무원 복무 한눈에", "description": "초과근무 인정 시간, 출장 구분과 이동시간, 41조 연수, 결재라인까지 헷갈리는 복무를 그림과 계산기로 바로 확인합니다. 영어회화전문강사·원어민 영어보조교사의 방학 복무, 연가·유급휴가, 국외여행 신청 기한도 함께 안내합니다.", "url": "https://attendance-six-liard.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "외부강의·겸직 가능 여부 확인", "description": "신고 대상인지 겸직 허가 대상인지, 몇 가지 질문에 답하면 스스로 가려낼 수 있습니다.", "url": "https://external-lecture.vercel.app/"}, {"@type": "ListItem", "position": 3, "name": "교원 휴가 종류와 일수 확인", "description": "연가·병가·공가·경조사 등 열세 가지 휴가를 조건과 일수까지 한 화면에서 확인합니다.", "url": "https://leave-of-absence-nu.vercel.app/"}, {"@type": "ListItem", "name": "휴직 한눈에", "description": "육아·질병·가족돌봄·유학 등 교육공무원 휴직 14종의 요건, 기간, 보수, 경력·승급을 한눈에 비교합니다. 상황을 고르거나 검색하면 맞는 휴직을 찾아 주고, 육아휴직수당·질병휴직 봉급·남은 휴직 기간을 계산하며, 서류 제출부터 복귀 신고까지 일정을 캘린더로 내보냅니다.", "url": "https://leave-blue-nu.vercel.app/", "position": 4}, {"@type": "ListItem", "position": 5, "name": "보결 배정하기", "description": "빈 시간과 담당 시수를 함께 보며 보결을 고르게 나눠 배정합니다.", "url": "https://substitute-assignment-yiix.vercel.app/"}, {"@type": "ListItem", "position": 6, "name": "방학 중 비근무 직종 근무일수 계산", "description": "달력에서 근무일을 고르면 연간 근무일수와 주휴 유급 여부가 자동으로 계산됩니다.", "url": "https://calculation-of-paid-vacation-days.vercel.app/"}, {"@type": "ListItem", "position": 7, "name": "반별 시간표 짜기", "description": "전담 시간과 학년 시수를 맞춰 가며 시간표를 짜고, 충돌을 바로 잡아 줍니다.", "url": "https://elementary-class-timetable.vercel.app/"}, {"@type": "ListItem", "position": 8, "name": "자율연수비 정산하기", "description": "연수 그룹과 명단을 만들고 지출을 입력하면 정산표가 엑셀로 나옵니다.", "url": "https://training-fee-manager.vercel.app/"}, {"@type": "ListItem", "position": 9, "name": "학부모 법정 의무교육 안내", "description": "해마다 인쇄해 보내던 열여섯 가지 법정 교육을 링크 하나로 대신합니다.", "url": "https://parent-education-zeta.vercel.app/"}, {"@type": "ListItem", "position": 10, "name": "월중·주간계획 자동으로 만들기", "description": "한 번 입력한 일정이 월중계획과 주간계획으로 함께 만들어지는 구글 시트 자동화입니다.", "url": "https://monthly-plan-theta.vercel.app/"}, {"@type": "ListItem", "position": 11, "name": "공문·회의록 작성 가이드", "description": "공문과 회의록 쓰는 법을 예시로 익히고, 스물아홉 문항으로 스스로 점검합니다.", "url": "https://official-document.vercel.app/"}, {"@type": "ListItem", "position": 12, "name": "업무 인수인계 노트 만들기", "description": "월별로 하는 일을 적어 두면 파일 하나로 후임자에게 그대로 넘길 수 있습니다.", "url": "https://handover-pi.vercel.app/"}, {"@type": "ListItem", "position": 13, "name": "단체 음료 주문 취합", "description": "각자 고른 음료가 자동으로 취합되고, 카페에 넘길 주문서가 정리되어 나옵니다.", "url": "https://cafe-order-xi.vercel.app/"}, {"@type": "ListItem", "position": 14, "name": "교내 인사 내규 점검하고 만들기", "description": "우리 학교 내규를 올리면 빠진 조항과 서로 어긋나는 조항을 찾아 고칠 문장까지 정리해 줍니다. 참고안을 바탕으로 새 내규를 만들고, 학급 감축·부장 미달 같은 상황을 검색하면 해당 조항을 바로 찾아 줍니다. 부장 임용 절차도 안내합니다.", "url": "https://personnel-regulations.vercel.app/"}, {"@type": "ListItem", "position": 15, "name": "업무분장 한눈에", "description": "표준안을 보고 협의해 우리 학교 안을 만들고, 작년 분장표(.hwpx)와 비교해 빠진 업무와 담당이 다른 업무를 찾습니다. 갈등 조정 절차와 근거도 담았습니다.", "url": "https://division-of-work.vercel.app/"}, {"@type": "ListItem", "position": 16, "name": "교감 자격연수 점수 계산과 진로 설계", "description": "경력·연수·가산점을 넣으면 지금 서류 점수와 기준점까지 남은 점수를 보여 주고, 앞으로 몇 년 뒤 닿을지 시뮬레이션합니다.", "url": "https://careerplanning.vercel.app/"}, {"@type": "ListItem", "position": 17, "name": "학적 한눈에", "description": "입학·전학·유예·정원 외 관리까지, 상황을 고르거나 문장으로 물으면 처리 순서와 서류, 나이스 메뉴를 바로 찾아 줍니다.", "url": "https://academic-records-rosy.vercel.app/"}, {"@type": "ListItem", "position": 18, "name": "외국 국적 학생 학적 처리 안내", "description": "입교 상담부터 아포스티유, 학적 처리까지 순서대로 짚어 줍니다.", "url": "https://academic-record-management-for-fore.vercel.app/"}, {"@type": "ListItem", "position": 19, "name": "교육활동 침해 판별과 대응 절차", "description": "있었던 일을 고르면 해당할 수 있는 침해 유형과 지금 할 일을 알려 주고, 담당자에게는 단계별 처리 절차와 기한을 안내합니다.", "url": "https://protection-of-educational-activitie-blond.vercel.app/"}, {"@type": "ListItem", "position": 20, "name": "학교 안전·긴급사항 대응 절차", "description": "응급환자 이송, 중대재해, 비상연락망까지 급할 때 열어 보는 절차를 모았습니다.", "url": "https://emergency-fh5s.vercel.app/"}, {"@type": "ListItem", "position": 21, "name": "옆 학교는?", "description": "업무 갈등이나 공문 핑퐁처럼 학교마다 판단이 갈리는 안건을 올리면, 전국 초등학교가 학교별 1표로 판단과 이유를 남기고 해마다 기록이 쌓입니다. 로그인 없이 학교만 고르면 참여합니다.", "url": "https://survey-rho-drab.vercel.app/"}, {"@type": "ListItem", "position": 22, "name": "전보 한눈에", "description": "광주 동·서부교육지원청 초등 교사를 위한 비공식 전보 안내입니다. 지도에서 집 근처·학급 수·혁신학교·인사특구·농촌학교 같은 조건으로 희망학교 10곳과 인사구역 순서를 고르면 희망 내신 엑셀을 바로 만들어 줍니다. 서열·동점자 순위, 전보 유예, 연령대 배치, 2027 달라진 점, 교감·특수·비교과 안내까지 담았고, 입력한 정보는 서버로 보내지 않습니다.", "url": "https://transfer-pied-three.vercel.app/"}, {"@type": "ListItem", "name": "학교운영위원회 한눈에", "description": "처음 위원이 된 학부모부터 업무 담당자까지 함께 보는 학교운영위원회(학운위) 안내입니다. 이 시기에 올라올 안건을 달마다 안건지로 점검하고, 위원 정수·구성비와 학부모·교원·지역위원 선출, 7일 전 소집 공고, 의견수렴, 정족수와 표결, 회의록 공개까지 그림으로 정리했습니다. 공고 기한·위원 정수 계산기, 심의 후 변경 처리 판별기, 묻고 답하기 199문항 검색을 담았습니다(비공식).", "url": "https://school-governance-committe.vercel.app/", "position": 23}, {"@type": "ListItem", "name": "학교회계 한눈에", "description": "예산을 처음 맡은 선생님과 교장·교감이 함께 보는 학교회계 안내입니다. 돈의 흐름 지도와 예산 시계로 학교 예산이 어디서 와서 어디로 가는지, 1년 중 지금 무엇을 할 때인지 그림으로 보여 줍니다. 예산요구서 산출기초부터 품의·검수·정산까지 선생님과 행정실이 할 일을 나눠 정리했고, 전용·이용·추경·성립전예산·이월을 가려 주는 판별기, 강사수당·출장여비·업무추진비 한도·위원회 수당 계산기, 잉여금 계산기, 용어사전을 담았습니다(2027 전남광주 지침 예시, 비공식).", "url": "https://school-accounting-seven.vercel.app/", "position": 24}, {"@type": "ListItem", "position": 25, "name": "학교기록물 한눈에", "description": "교직원과 기록물관리책임자가 함께 보는 학교기록물 안내입니다. 행사 사진·영상은 일시·장소·인물·장면만 넣으면 기안문 제목과 본문, 첨부물 분리등록 정보, 폴더명, 색인목록까지 만들어 줍니다. 수기 출석부, 앱으로 받은 동의서, 스캔한 원본, 암호 건 붙임파일처럼 헷갈리는 33가지 상황을 지침·FAQ·해석례 근거로 판별하고, 학적·회의록·간행물·대장·행정박물 등 17가지 기록물의 등록과 등록번호 적는 자리를 그림으로 안내합니다. 책임자에게는 2월 말 정리, 5월 31일 생산현황 통보, 이관 일정을 연간 일정표와 점검표로, 문서고 대장·회의록·행정박물 대장 서식을 인쇄용으로 담았습니다(2025 학교기록물 관리 지침·광주 동부 시청각기록물 안내 기반, 비공식, 입력 내용은 서버로 보내지 않음).", "url": "https://schoolrecords-two.vercel.app/"}, {"@type": "ListItem", "name": "출결 한눈에", "description": "결석 사유를 말하듯 검색하면 출석인정·질병·기타·미인정 중 무엇인지, 어떤 서류를 언제까지 내야 하는지, 생활기록부에 어떻게 남는지 한 화면에서 답합니다. 학부모와 담임이 같은 화면을 봅니다.", "url": "https://stattendance.vercel.app/", "position": 26}, {"@type": "ListItem", "position": 27, "name": "교외체험학습 신청기한 계산", "description": "휴일을 빼고 신청 기한을 계산해 주고, 사유가 적절한지도 스스로 확인합니다.", "url": "https://educational-travel.vercel.app/"}, {"@type": "ListItem", "position": 28, "name": "미인정결석 학생 업무 처리 안내", "description": "담임·업무 담당자·관리자를 고르면 결석 당일부터 NEIS 등록, 매월 확인, 복귀 보고까지 내 차례의 일을 순서대로 보여 줍니다.", "url": "https://unexcused-absence-sage.vercel.app/"}, {"@type": "ListItem", "position": 29, "name": "감염병 등교중지·출석인정 확인", "description": "병명을 찾으면 등교 중지 기간과 출석 인정 절차를 학부모가 바로 확인할 수 있습니다.", "url": "https://infectious-diseases.vercel.app/"}, {"@type": "ListItem", "position": 30, "name": "야외활동 가능 여부 확인", "description": "지금 우리 지역 수치로 야외 활동이 가능한지, 자제인지, 금지인지 한 줄로 답합니다.", "url": "https://fine-dust-heat-wave.vercel.app/"}, {"@type": "ListItem", "name": "학급회의 한눈에", "description": "1~2·3~4·5~6학년 학년군마다 다른 학급회의 순서와 사회자·의장 대본을 안내하고, 교실 TV에 띄우는 진행 모드(타이머·그림 카드·스티커 투표)로 그대로 이끕니다. 전교학생회의 진행, 결정 방법 16가지, 달마다 안건, 회의 기록 양식까지 담았습니다.", "url": "https://class-meeting-ashy.vercel.app/", "position": 31}, {"@type": "ListItem", "position": 32, "name": "해냄 보물상자", "description": "학생이 2022 개정 교육과정 성취기준에서 스스로 목표를 고르고, 보호자 확인과 선생님 인증을 모아 한 해 동안 쌓아 갑니다.", "url": "https://growth-opal.vercel.app/"}, {"@type": "ListItem", "position": 33, "name": "AI 시대 수업·평가 한눈에", "description": "AI가 답을 대신 써 주는 시대에 무엇을 가르치고 어떻게 평가할지 정리하고, 가상 학생 답안 35개로 서술형·AI 대화 기록 채점과 피드백을 연습하는 교사용 안내입니다.", "url": "https://classevaluation.vercel.app/"}, {"@type": "ListItem", "position": 34, "name": "생활기록부·통지표 문장 쓰기", "description": "생활통지표·생활기록부를 어떻게 쓰는지 기재 요령과 예시 문장으로 자세히 안내하고, 수업 중 관찰 기록을 문장으로 옮기도록 돕습니다.", "url": "https://student-record-seven.vercel.app/"}, {"@type": "ListItem", "name": "학생부 점검 한눈에", "description": "나이스에서 PDF로 저장한 학교생활기록부(생기부)나 생활통지표를 올리면, 그해 기재요령과 이번 학기 통지 항목으로 읽어 고칠 곳과 근거를 짚어 줍니다. 파일은 기기 밖으로 나가지 않습니다.", "url": "https://student-record-review.vercel.app/", "position": 35}, {"@type": "ListItem", "position": 36, "name": "반편성하기", "description": "성적·성별·관계 조건을 놓고 여러 안을 만들어 보며 협의 자리에서 함께 결정합니다.", "url": "https://class-assignment-ruddy.vercel.app/"}, {"@type": "ListItem", "position": 37, "name": "신입생 반편성하기", "description": "예비소집 면접 기록을 모아 신입생 반을 나누고 명렬표까지 정리합니다.", "url": "https://freshman-class-assignment-nmos.vercel.app/"}, {"@type": "ListItem", "position": 38, "name": "청렴 연수 방탈출 게임", "description": "청탁금지법과 갑질 예방을 방탈출 게임으로 풀어 가는 참여형 연수입니다.", "url": "https://integrity-henna.vercel.app/"}, {"@type": "ListItem", "position": 39, "name": "교육활동보호 법률 용어 익히기", "description": "교육활동 침해와 관련된 법률 용어를 읽고, 열 문항 퀴즈로 확인합니다.", "url": "https://protection-of-educational-activitie.vercel.app/"}, {"@type": "ListItem", "position": 40, "name": "교육활동 침해 사안 대응 익히기", "description": "실제 상황을 놓고 어디까지가 침해인지, 무엇부터 해야 하는지 따라가 봅니다.", "url": "https://protection-of-educational-activitie-three.vercel.app/"}, {"@type": "ListItem", "position": 41, "name": "내 수업 성장 지도", "description": "스물네 가지 수업 장면에서 지금 내 모습을 고르면, 여섯 영역의 성장 지도와 다음 한 걸음을 보여 줍니다.", "url": "https://teaching-competency.vercel.app/"}, {"@type": "ListItem", "position": 42, "name": "AI·디지털 교육 역량 진단", "description": "스물한 개 문항에 답하면 일곱 가지 역량의 성장 리포트와 이번 주 실천 미션을 보여 줍니다.", "url": "https://ai-digital-literacy.vercel.app/"}, {"@type": "ListItem", "position": 43, "name": "바이브 코딩 연수 길잡이", "description": "생성형 AI로 학교 업무용 웹사이트를 만들어 배포하는 연수를 2차시부터 15차시까지 단계별로 안내합니다.", "url": "https://vibecoding-zeta-seven.vercel.app/"}, {"@type": "ListItem", "position": 44, "name": "학급규칙 세우기 수업 준비", "description": "학급 규칙을 학생들과 함께 정하는 수업을 준비하고, 미리 연습해 볼 수 있습니다.", "url": "https://class-rules.vercel.app/"}, {"@type": "ListItem", "position": 45, "name": "교우관계 설문과 관계도 그리기", "description": "학년군별 설문으로 교우 관계를 모아 관계도와 리포트로 보여 줍니다.", "url": "https://sociogram-hazel.vercel.app/"}, {"@type": "ListItem", "position": 46, "name": "나 전달법 배우고 연습하기", "description": "나 전달법을 단계로 배우고 서른 가지 상황으로 연습한 뒤 골든벨로 확인합니다.", "url": "https://i-message-nine.vercel.app/"}, {"@type": "ListItem", "position": 47, "name": "도전행동 생활지도 가이드", "description": "도전 행동을 만났을 때 무엇을 먼저 하고 무엇을 하지 말아야 하는지 안내합니다. 2026 생활지도 고시 해설(분리·제지·소지품 조사·훈계 과제·이의제기)을 담았고, 사이트 안에서 궁금한 말로 바로 찾을 수 있습니다.", "url": "https://school-guidance-plus.vercel.app/"}, {"@type": "ListItem", "position": 48, "name": "학부모 상담 준비와 연습", "description": "학부모 상담의 흐름을 익히고, 어려운 장면을 미리 연습해 볼 수 있습니다.", "url": "https://parent-consultation-training.vercel.app/"}, {"@type": "ListItem", "position": 49, "name": "상담과 민원 구분하기", "description": "상담과 민원의 경계를 사례로 구분하고, 민원으로 넘어갔을 때의 절차를 안내합니다.", "url": "https://consultation-complaints.vercel.app/"}, {"@type": "ListItem", "position": 50, "name": "학교폭력 사안 처리 절차", "description": "학부모 눈높이로 학교폭력 신고부터 심의·이의신청까지의 절차와 기한, 분리·보호조치, 가해학생 조치와 학생부 기재를 피해·가해·목격 학생 보호자 입장별로 안내합니다. 사이트 안에서 궁금한 말로 바로 찾을 수 있고, 교직원이 학부모에게 안내할 때도 씁니다.", "url": "https://school-violence-alpha.vercel.app/"}, {"@type": "ListItem", "position": 51, "name": "학교보안 한눈에", "description": "USB·CCTV·사진 게시·외부인 출입까지 85가지 상황을 ⭕·⚠️·❌로 바로 판별하고, 분실·유출·계정 탈취·수상한 외부인 같은 사고가 나면 대응 순서를 안내합니다. 담당자는 이번 달 할 일 타임라인, 업무 절차 31가지, 관리대장·확인서·점검표 양식, CCTV 열람 도우미와 공사 절차 판단, 보안업무 추진계획 만들기를 한곳에서 씁니다. 2026.12.1 저장매체 지침, 2026.9.11 CCTV 필수 설치 장소, 외부인 출입 관리 가이드라인을 반영했습니다(비공식, 입력 내용은 서버로 보내지 않음).", "url": "https://school-security-glance.vercel.app/"}]}</script>
 </head>
 <body>
 
@@ -601,12 +613,28 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
         <button type="button" class="nb-x" id="nbx" aria-label="이 알림 닫기">×</button>
       </div>
 
-      <div class="searchrow">
-        <label class="sr" for="q">지금 하는 일이나 찾는 도구를 검색하세요</label>
-        <input id="q" type="search" autocomplete="off" placeholder="낱말도 문장도 됩니다 — 예: 보결은 누가 들어가요?">
-        <span class="qcount" id="qcount" aria-live="polite"></span>
-        <button class="clearbtn" id="clear" aria-label="검색어 지우기">×</button>
-      </div>
+      <section class="guide" id="guide" aria-labelledby="ghd">
+        <div class="g-top">
+          <span class="g-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 9.5h19v13H3z"/><path d="M9 9.5V7h7v2.5"/><path d="M3 15h19"/><path d="M11 13.5v3"/><path d="M19.5 2.5h10v7h-4.2l-3 2.6V9.5h-2.8z" class="b"/></svg></span>
+          <div class="g-say">
+            <h2 id="ghd">연장통 길잡이에게 물어보세요</h2>
+            <p class="g-bub">어떤 일로 오셨어요? 문장으로 물어보세요. 낱말만 쳐도 아래 도구가 바로 걸러져요.</p>
+          </div>
+        </div>
+        <form class="searchrow" id="gform" role="search" autocomplete="off">
+          <label class="sr" for="q">길잡이에게 물어보기. 낱말을 치면 도구가 바로 걸러지고, Enter를 누르면 길잡이가 대답합니다</label>
+          <input id="q" type="search" autocomplete="off" enterkeyhint="send" placeholder="예: 보결은 누가 들어가요?">
+          <span class="qcount" id="qcount" aria-live="polite"></span>
+          <button type="button" class="clearbtn" id="clear" aria-label="입력 지우기">×</button>
+          <button type="submit" class="g-send" aria-label="길잡이에게 보내기">↑</button>
+        </form>
+        <div class="g-ex" id="gex"></div>
+        <p class="g-note">AI가 아닌 정해진 규칙으로 도구를 안내해요. 입력한 내용은 이 기기 밖으로 나가지 않지만, 학생 이름 같은 개인정보는 적지 마세요.</p>
+        <div class="g-ans" id="gans" hidden>
+          <div class="g-bar"><span class="g-bt">길잡이 대답</span><button type="button" id="gfold" aria-expanded="true">접기</button><button type="button" id="gwipe">모두 지우기</button></div>
+          <div class="g-log" id="chatlog" aria-live="polite"></div>
+        </div>
+      </section>
 
       <div class="chips" id="fpart" role="group" aria-label="분류로 걸러 보기"></div>
 
@@ -663,6 +691,7 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
 <li><a href="https://transfer-pied-three.vercel.app/" rel="noopener"><strong>전보 한눈에</strong></a> — 광주 동·서부교육지원청 초등 교사를 위한 비공식 전보 안내입니다. 지도에서 집 근처·학급 수·혁신학교·인사특구·농촌학교 같은 조건으로 희망학교 10곳과 인사구역 순서를 고르면 희망 내신 엑셀을 바로 만들어 줍니다. 서열·동점자 순위, 전보 유예, 연령대 배치, 2027 달라진 점, 교감·특수·비교과 안내까지 담았고, 입력한 정보는 서버로 보내지 않습니다. <span class="who">(교사 · 전보)</span></li>
 <li><a href="https://school-governance-committe.vercel.app/" rel="noopener"><strong>학교운영위원회 한눈에</strong></a> — 처음 위원이 된 학부모부터 업무 담당자까지 함께 보는 학교운영위원회(학운위) 안내입니다. 이 시기에 올라올 안건을 달마다 안건지로 점검하고, 위원 정수·구성비와 학부모·교원·지역위원 선출, 7일 전 소집 공고, 의견수렴, 정족수와 표결, 회의록 공개까지 그림으로 정리했습니다. 공고 기한·위원 정수 계산기, 심의 후 변경 처리 판별기, 묻고 답하기 199문항 검색을 담았습니다(비공식). <span class="who">(교직원·학부모 위원 · 학교운영위원회)</span></li>
 <li><a href="https://school-accounting-seven.vercel.app/" rel="noopener"><strong>학교회계 한눈에</strong></a> — 예산을 처음 맡은 선생님과 교장·교감이 함께 보는 학교회계 안내입니다. 돈의 흐름 지도와 예산 시계로 학교 예산이 어디서 와서 어디로 가는지, 1년 중 지금 무엇을 할 때인지 그림으로 보여 줍니다. 예산요구서 산출기초부터 품의·검수·정산까지 선생님과 행정실이 할 일을 나눠 정리했고, 전용·이용·추경·성립전예산·이월을 가려 주는 판별기, 강사수당·출장여비·업무추진비 한도·위원회 수당 계산기, 잉여금 계산기, 용어사전을 담았습니다(2027 전남광주 지침 예시, 비공식). <span class="who">(교직원·관리자 · 학교 예산)</span></li>
+<li><a href="https://schoolrecords-two.vercel.app/" rel="noopener"><strong>학교기록물 한눈에</strong></a> — 교직원과 기록물관리책임자가 함께 보는 학교기록물 안내입니다. 행사 사진·영상은 일시·장소·인물·장면만 넣으면 기안문 제목과 본문, 첨부물 분리등록 정보, 폴더명, 색인목록까지 만들어 줍니다. 수기 출석부, 앱으로 받은 동의서, 스캔한 원본, 암호 건 붙임파일처럼 헷갈리는 33가지 상황을 지침·FAQ·해석례 근거로 판별하고, 학적·회의록·간행물·대장·행정박물 등 17가지 기록물의 등록과 등록번호 적는 자리를 그림으로 안내합니다. 책임자에게는 2월 말 정리, 5월 31일 생산현황 통보, 이관 일정을 연간 일정표와 점검표로, 문서고 대장·회의록·행정박물 대장 서식을 인쇄용으로 담았습니다(2025 학교기록물 관리 지침·광주 동부 시청각기록물 안내 기반, 비공식, 입력 내용은 서버로 보내지 않음). <span class="who">(교직원·기록물관리책임자 · 학교기록물)</span></li>
 </ul></section>
 <section><h2>교실과 학급 — 교실과 학급 운영을 돕는 도구</h2><ul>
 <li><a href="https://stattendance.vercel.app/" rel="noopener"><strong>출결 한눈에</strong></a> — 결석 사유를 말하듯 검색하면 출석인정·질병·기타·미인정 중 무엇인지, 어떤 서류를 언제까지 내야 하는지, 생활기록부에 어떻게 남는지 한 화면에서 답합니다. 학부모와 담임이 같은 화면을 봅니다. <span class="who">(학부모 · 출결)</span></li>
@@ -711,46 +740,20 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
 
     <section class="notes" id="notes">
       <h2>쓰기 전에 알아 두시면 좋은 것</h2>
-      <div class="howto">
-        <h3 class="nsec"><span class="no">1</span>이렇게 쓰면 편해요</h3>
-        <div class="howgrid" id="howlist"></div>
-      </div>
-      <div class="must">
-        <h3 class="nsec"><span class="no">2</span>꼭 알아 둘 것</h3>
-        <div class="notelist">
-          <div id="note-basis" class="mcard" style="--k:var(--c1)">
-            <div class="mh"><span class="mi"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><div><b>공식 사이트가 아니에요</b><span>최종 판단은 규정과 교육청 지침으로 확인해 주세요</span></div></div>
-            <div class="srcchips"><span class="lb">근거</span><i>국가공무원 복무규정</i><i>교육공무원법</i><i>교육부 예규</i><i>학적 업무 지침</i><i>학교생활기록부 기재요령</i><i>학교폭력예방법</i><i>교원지위법</i><i>교원의 학생생활지도에 관한 고시</i></div>
-            <details><summary>자세히</summary>
-              <p>휴가·복무·겸직·휴직은 「국가공무원 복무규정」, 「교육공무원법」과 교육부 예규를, 학적·출결은 학적 업무 지침과 「학교생활기록부 기재요령」을, 학교폭력·교육활동보호·생활지도는 해당 법률과 시행령, 「교원의 학생생활지도에 관한 고시」를 따랐습니다.</p>
-              <p>인사 내규나 업무분장처럼 법령이 정하지 않는 것은 <b>참고안·표준안</b>입니다. 그대로 따르는 정답이 아니라 학교 협의로 고쳐 쓰는 출발점입니다.</p>
-              <p>개정이 있으면 반영하고, 바뀐 내용은 「새 소식」에, 마지막으로 손본 날은 맨 아래에 적어 둡니다.</p>
-            </details>
-          </div>
-          <div id="note-chat" class="mcard" style="--k:var(--c2)">
-            <div class="mh"><span class="mi"><svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="11" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg></span><div><b>길잡이는 AI가 아니에요</b><span>정해진 규칙과 검색으로 알맞은 도구를 골라 드려요</span></div></div>
-            <details><summary>자세히</summary>
-              <p>오른쪽 아래 「무엇을 도와드릴까요?」를 누르고 상황을 문장으로 적으면, 알맞은 도구를 골라 주고 도구 안의 그 자리까지 바로 열어 줍니다.</p>
-              <p>규정을 대신 판단하지 않고, 확인할 수 있는 도구로 안내합니다. 적은 내용은 이 기기 밖으로 나가지 않지만, <b>학생 이름 같은 개인정보는 적지 말아 주세요.</b></p>
-            </details>
-          </div>
-          <div id="note-store" class="mcard" style="--k:var(--c3)">
-            <div class="mh"><span class="mi"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>대부분 서버에 저장하지 않아요</b><span id="storeline">여럿이 함께 쓰는 도구만 ‘서버 저장’ 표시가 있어요</span></div></div>
-            <details><summary>자세히</summary>
-              <p>대부분의 도구는 입력한 내용이 브라우저 안에서만 처리되고 서버로 넘어가지 않습니다. 여럿이 함께 써야 하는 몇 가지만 저장이 필요하고, 그 도구에는 ‘서버 저장’ 표시를 붙였습니다. 사용이 끝나면 자료를 지워 주세요.</p>
-              <p>학교 연장통은 「많이 찾은 도구」를 보여 드리려고 도구별로 몇 번 열렸는지 횟수만 셉니다(같은 기기는 도구마다 하루 한 번). 누가 열었는지는 남기지 않습니다.</p>
-              <div class="nlinks" id="storelist"></div>
-            </details>
-          </div>
-          <div id="note-pc" class="mcard" style="--k:var(--c4)">
-            <div class="mh"><span class="mi"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><div><b id="pcline">PC 권장 도구</b><span>표를 넓게 봐야 해서 컴퓨터에서 여는 게 편해요</span></div></div>
-            <details><summary>자세히</summary>
-              <p>반편성이나 시간표처럼 표를 넓게 보아야 하는 도구에는 ‘PC 권장’을 표시해 두었습니다. 스마트폰에서 누르면 한 번 더 안내가 나오고, 링크만 복사해 두었다가 컴퓨터에서 열 수 있습니다.</p>
-              <div class="nlinks" id="pclist"></div>
-            </details>
-          </div>
+      <div class="howto" id="howlist"></div>
+      <h3 class="nh">꼭 알아 둘 것</h3>
+      <ul class="nmust">
+        <li id="note-basis" style="--k:var(--c1)"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><p><b>공식 사이트가 아니에요.</b> 최종 판단은 규정과 교육청 지침으로 하세요.</p></li>
+        <li id="note-store" style="--k:var(--c3)"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><p><b>대부분 서버에 저장하지 않아요.</b> <span id="storeline">‘서버 저장’ 표시가 있는 도구만 저장해요.</span></p></li>
+        <li id="note-pc" style="--k:var(--c4)"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><p><b>‘PC 권장’ 도구는 컴퓨터에서 여세요.</b> <span id="pcline">표를 넓게 봐야 하는 도구예요.</span></p></li>
+      </ul>
+      <details class="nmore" id="nmore"><summary>자세히</summary>
+        <div class="nmb">
+          <div><h4>근거와 참고안</h4><p>휴가·복무·겸직·휴직은 「국가공무원 복무규정」, 「교육공무원법」과 교육부 예규를, 학적·출결은 학적 업무 지침과 「학교생활기록부 기재요령」을, 학교폭력·교육활동보호·생활지도는 해당 법률과 시행령, 「교원의 학생생활지도에 관한 고시」를 따랐습니다.</p><p>인사 내규나 업무분장처럼 법령이 정하지 않는 것은 <b>참고안·표준안</b>입니다. 그대로 따르는 정답이 아니라 학교 협의로 고쳐 쓰는 출발점입니다.</p><p>개정이 있으면 반영하고, 바뀐 내용은 「새 소식」에, 마지막으로 손본 날은 맨 아래에 적어 둡니다.</p><div class="srcchips"><span class="lb">근거</span><i>국가공무원 복무규정</i><i>교육공무원법</i><i>교육부 예규</i><i>학적 업무 지침</i><i>학교생활기록부 기재요령</i><i>학교폭력예방법</i><i>교원지위법</i><i>교원의 학생생활지도에 관한 고시</i></div></div>
+          <div><h4>저장과 횟수 세기</h4><p>대부분의 도구는 입력한 내용이 브라우저 안에서만 처리되고 서버로 넘어가지 않습니다. 여럿이 함께 써야 하는 몇 가지만 저장이 필요하고, 그 도구에는 ‘서버 저장’ 표시를 붙였습니다. 사용이 끝나면 자료를 지워 주세요.</p><p>학교 연장통은 「많이 찾은 도구」를 보여 드리려고 도구별로 몇 번 열렸는지 횟수만 셉니다(같은 기기는 도구마다 하루 한 번). 누가 열었는지는 남기지 않습니다.</p><div class="nlinks" id="storelist"></div></div>
+          <div><h4>PC 권장 도구</h4><p>반편성이나 시간표처럼 표를 넓게 보아야 하는 도구에는 ‘PC 권장’을 표시해 두었습니다. 스마트폰에서 누르면 한 번 더 안내가 나오고, 링크만 복사해 두었다가 컴퓨터에서 열 수 있습니다.</p><div class="nlinks" id="pclist"></div></div>
         </div>
-      </div>
+      </details>
     </section>
   </div>
 
@@ -776,19 +779,7 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
 <button type="button" id="backnotes" aria-hidden="true" tabindex="-1"><span class="arr" aria-hidden="true">↓</span><span>이용 안내로 돌아가기</span></button>
 <button type="button" id="backmap" aria-hidden="true" tabindex="-1"><span class="arr" aria-hidden="true">↑</span><span id="backmaptext">한눈에 보기로</span></button>
 
-<button type="button" id="chatbtn" aria-haspopup="dialog" aria-controls="chat"><span class="cb-i" aria-hidden="true">?</span><span class="cb-t">무엇을 도와드릴까요?</span></button>
-<section id="chat" role="dialog" aria-modal="false" aria-labelledby="chathd" hidden>
-  <div class="ch-head">
-    <div><h2 id="chathd">연장통 길잡이</h2><p>상황을 말하면 알맞은 도구를 찾아 드려요</p></div>
-    <button type="button" class="ch-x" id="chatx" aria-label="길잡이 닫기">×</button>
-  </div>
-  <div class="ch-log" id="chatlog" aria-live="polite"></div>
-  <form class="ch-in" id="chatform" autocomplete="off">
-    <input id="chatq" type="text" placeholder="예: 학생이 일주일째 연락이 안 돼요" aria-label="질문 입력" enterkeyhint="send">
-    <button type="submit" aria-label="보내기">↑</button>
-  </form>
-  <p class="ch-note">AI가 아닌 정해진 규칙으로 도구를 안내합니다. 입력한 내용은 이 기기 밖으로 나가지 않지만, 학생 이름 등 개인정보는 적지 마세요.</p>
-</section>
+<button type="button" id="chatbtn" class="hide" aria-label="길잡이에게 묻기 — 위의 길잡이 창으로 갑니다"><span class="cb-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="cb-t">길잡이에게 묻기</span></button>
 <button type="button" id="licbtn" aria-haspopup="dialog" aria-controls="lic">ⓘ 오픈소스 라이선스</button>
 
 <div id="lic" role="dialog" aria-modal="true" aria-labelledby="lict" hidden>
@@ -1019,6 +1010,9 @@ const SITES = [
 {p:"1",n:25,tag:"학교회계",m:"예산 쓰는 법·계산",h:"예산서 읽는 법부터 품의·정산, 전용·추경·이월까지 쉬운 말과 그림으로 정리했어요. 강사수당·출장여비·업무추진비 계산기도 있어요.",added:"2026-12-01",t:"학교회계 한눈에",c:"“남은 예산, 다른 데 써도 되나요?”",u:"https://school-accounting-seven.vercel.app/",
  d:"예산을 처음 맡은 선생님과 교장·교감이 함께 보는 학교회계 안내입니다. 돈의 흐름 지도와 예산 시계로 학교 예산이 어디서 와서 어디로 가는지, 1년 중 지금 무엇을 할 때인지 그림으로 보여 줍니다. 예산요구서 산출기초부터 품의·검수·정산까지 선생님과 행정실이 할 일을 나눠 정리했고, 전용·이용·추경·성립전예산·이월을 가려 주는 판별기, 강사수당·출장여비·업무추진비 한도·위원회 수당 계산기, 잉여금 계산기, 용어사전을 담았습니다(2027 전남광주 지침 예시, 비공식).",who:"모든 교직원·관리자",pc:false,
  k:"학교회계 학교 회계 학교예산 학교 예산 예산 회계 예산서 예산서 읽기 예산 과목 비목 원가통계비목 목 통계목 정책사업 단위사업 세부사업 세부항목 예산요구서 예산 요구서 산출기초 산출 기초 예산 편성 본예산 예산안 예산조정 예산 조정 예산편성 기본지침 예산편성지침 지침 세입 세출 전입금 학교운영비 학교기본운영비 기본운영비 표준운영비 표준교육비 가산금 총액배분사업비 총액배분 통합사업비 목적사업비 목적사업 교부 조정교부 수익자부담 수익자부담경비 학부모 부담 현장체험학습비 방과후 졸업앨범 지자체 보조금 교육경비 보조 학교발전기금 품의 지출품의 품의서 구매 계약 견적 검수 지출 정산 결과보고 증빙 지출증빙 영수증 세금계산서 행정실 회계관계직원 사업담당자 역할 분담 교육부 협조 요청 불필요한 증빙 전용 이용 이전용 이·전용 예산 전용 예산 옮기기 추경 추가경정예산 성립전예산 성립전 간주처리예산 간주처리 예비비 명시이월 사고이월 계속비 이월 불용 불용액 집행잔액 남은 예산 예산 남음 예산 잔액 반납 결산 결산서 출납폐쇄 출납폐쇄기한 회계연도 세계잉여금 순세계잉여금 잉여금 예산현액 이월 감액 2% 3% 재정운용평가 출납검사 클린재정 K-에듀파인 에듀파인 EFT 강사수당 강사료 강사비 외부강사 외부 강사 원고료 교육강사수당 출장여비 출장비 여비 출장 여비 근무지내 근무지외 일비 식비 숙박비 자가용 연료비 유가 통행료 주차료 관용차 업무추진비 업무추진비 한도 간담회 직책급 업무수행경비 위원회 참석수당 참석수당 심사수당 컨설팅 수당 일직 숙직 일숙직비 특근매식비 학생 간식 간식비 학생 식비 교직원 생일 생일 경비 교직원복지비 일반수용비 운영수당 교육운영비 학습준비물 학생복지비 비품구입비 도서구입비 시설비 공공요금 공개 예산서 공개 업무추진비 공개 수의계약 신용카드 사용내역 예산 달력 예산 시계 돈의 흐름 용어사전 예산 용어 2027 달라진 점 전남광주 통합 교육청 광주 공립학교회계 규칙 초중등교육법 제30조의2 제30조의3 예산 초보 비공식"},
+{p:"1",n:27,tag:"기록물",m:"사진 등록·판별",h:"행사 사진·영상을 기안문 문안으로 바로 만들고, 출석부·동의서·스캔 원본이 기록물인지 33가지 상황으로 판별해요. 책임자의 정리·통보·이관 일정도 챙겨요.",added:"2026-12-02",t:"학교기록물 한눈에",c:"“행사 사진, 누리집에만 올리면 안 되나요?”",u:"https://schoolrecords-two.vercel.app/",
+ d:"교직원과 기록물관리책임자가 함께 보는 학교기록물 안내입니다. 행사 사진·영상은 일시·장소·인물·장면만 넣으면 기안문 제목과 본문, 첨부물 분리등록 정보, 폴더명, 색인목록까지 만들어 줍니다. 수기 출석부, 앱으로 받은 동의서, 스캔한 원본, 암호 건 붙임파일처럼 헷갈리는 33가지 상황을 지침·FAQ·해석례 근거로 판별하고, 학적·회의록·간행물·대장·행정박물 등 17가지 기록물의 등록과 등록번호 적는 자리를 그림으로 안내합니다. 책임자에게는 2월 말 정리, 5월 31일 생산현황 통보, 이관 일정을 연간 일정표와 점검표로, 문서고 대장·회의록·행정박물 대장 서식을 인쇄용으로 담았습니다(2025 학교기록물 관리 지침·광주 동부 시청각기록물 안내 기반, 비공식, 입력 내용은 서버로 보내지 않음).",who:"모든 교직원·기록물관리책임자",pc:false,
+ k:"학교기록물 학교 기록물 기록물 기록물관리 기록물 관리 기록관리 기록 관리 기록관 교육청 기록관 교육지원청 기록관 기록물관리책임자 기록물 책임자 기록물 담당 기록물 업무 공공기록물 공공기록물법 기록물법 학교기록물 관리 지침 국가기록원 K-에듀파인 에듀파인 업무관리시스템 문서등록대장 기록물 등록 등록 등록번호 생산등록번호 접수등록번호 등록번호 표기 비전자 비전자문서 비전자기록물 비전자문서 등록 첨부물 분리등록 분리등록 첨부물 시청각 시청각기록물 행사 사진 사진 등록 사진 기안 사진 기안문 영상 동영상 등록 졸업앨범 메타데이터 내용요약 내용 요약 촬영일 생산일자 15MB 첨부 용량 JPG HEIC 아이폰 사진 형식 학교역사기록물관리 역사기록물 과제카드 단위과제 단위과제카드 기록관리기준표 편철 분류 기록물철 표지 색인목록 색인 목록 100매 정리 기록물 정리 2월 말 정리 생산현황 생산현황 통보 5월 31일 이관 기록물 이관 이관 연장 이관시기 연장 비치기록물 보존기간 기산일 보존 문서 보존 서류 보관 폐기 기록물 폐기 서류 폐기 파기 평가 폐기 의견 공개재분류 공개 여부 비공개 문서고 서고 제한구역 이중잠금 보존문서기록대장 반출 반입 반출입대장 출입대장 열람 열람대장 온습도 원본 스캔 스캔 원본 원본 보관 종이 원본 출석부 수기 출석부 수행평가지 답안지 평가원안 시험기록물 동의서 신청서 설문지 앱 동의서 동의서 보관 회의록 등록 회의록 보존 종이 회의록 서면회의 회의 녹음 녹음기록 위원회 회의록 대장 대장류 졸업대장 정정대장 생활기록부 정정대장 학적기록물 보건일지 급식일지 학교폭력기록물 학교연혁지 연혁지 간행물 발간등록번호 발간등록 소식지 학교사 행정박물 관인 폐기 공고 트로피 우승기 표지석 도면 도면류 데이터세트 나이스 데이터 삭제 암호 비밀번호 압축 egg alz 문서 제목 수정 이메일 문서 팩스 문서24 업무협약서 MOU 차량 운행일지 외국 선물 신고 폐교 기록물 통폐합 인계 인수 이것도 기록물 판별 작성 도우미 기안문 문안 연간 일정표 절차 카드 점검표 서식 부속서 2025 광주 동부 비공식 서버 없음"},
 /* ── 교실과 학급 ── */
 {p:"2",n:1,tag:"출결",m:"결석 처리 구분",h:"결석 사유를 검색하면 출석인정·질병·미인정 가운데 무엇인지, 낼 서류와 기한을 알려 줘요.",added:"2026-10-16",t:"출결 한눈에",c:"“학원 때문에 빠지면 뭐로 처리돼요?”",u:"https://stattendance.vercel.app/",
  d:"결석 사유를 말하듯 검색하면 출석인정·질병·기타·미인정 중 무엇인지, 어떤 서류를 언제까지 내야 하는지, 생활기록부에 어떻게 남는지 한 화면에서 답합니다. 학부모와 담임이 같은 화면을 봅니다.",who:"학부모",pc:false,
@@ -1126,6 +1120,7 @@ const TODAY0 = (() => { const d = new Date(); d.setHours(0,0,0,0); return d; })(
    새 도구는 SITES의 added만 적으면 「새로」 소식이 저절로 만들어집니다.
    오타 수정처럼 쓰는 사람이 느끼지 못하는 변화는 적지 않습니다. */
 const NEWSLOG = [
+  { d:"2026-12-02", key:"1-27", kind:"new", text:"학교기록물 한눈에를 더했습니다 — 행사 사진·영상 기안문 문안을 바로 만들고, 출석부·동의서·스캔 원본이 기록물인지 33가지 상황으로 판별하며, 책임자의 정리·생산현황 통보·이관 일정과 문서고 서식을 담았습니다(비공식)" },
   { d:"2026-12-02", key:"1-18", kind:"up", text:"복무 한눈에에 영어회화전문강사·원어민 영어보조교사 복무 화면을 보탰습니다 — 방학 중 무엇으로 올리는지, 근무지 외 연수·연가 일수, 원어민 유급휴가 26일·캠프 15일 계산, 국외여행 신청 기한과 캠프 협조 공문 문안까지 담았습니다" },
   { d:"2026-12-02", key:"4-7", kind:"up", text:"학교폭력 사안처리 안내에 학교 CCTV 열람 청구, 몰래 녹음 주의, SNS 익명 게시판, 장난도 성 관련 사안이 되는 경우, 늘봄·방과후에서 생긴 일, 생활교육위원회와의 차이를 더했고, 연장통 검색·길잡이에서도 그 내용을 찾아 바로 엽니다" },
   { d:"2026-12-02", key:"1-26", kind:"new", text:"학교보안 한눈에를 더했습니다 — USB·CCTV·사진·외부인 출입까지 85가지 상황을 바로 판별하고, 사고 대응 순서와 담당자의 이번 달 할 일·절차·대장 양식을 한곳에 모았습니다" },
@@ -1273,7 +1268,7 @@ function topicMatch(text){
    업로드가 가볍습니다(같은 도구가 두 파일에 있으면 뒤 파일이 이깁니다). */
 const DEEP_URLS = ["deep-index.json", "deep-index-add.json"];
 /* 주소에 ?q=검색어 를 붙이면 그 사이트 검색이 바로 열리는 도구 — 기능을 넣은 사이트를 여기에 더합니다 */
-const DEEP_QLINK = new Set(["1-18", "1-20", "1-6", "2-1", "2-10", "1-1", "1-2", "1-3", "1-12", "1-14", "1-15", "1-17", "1-19", "2-4", "2-2", "2-7", "2-3", "2-6", "3-6", "3-1", "3-4", "3-5", "4-1", "4-3", "4-4", "4-5", "4-6", "4-7", "2-11", "1-22", "1-23", "1-24", "1-25", "1-26"]);
+const DEEP_QLINK = new Set(["1-18", "1-20", "1-6", "2-1", "2-10", "1-1", "1-2", "1-3", "1-12", "1-14", "1-15", "1-17", "1-19", "2-4", "2-2", "2-7", "2-3", "2-6", "3-6", "3-1", "3-4", "3-5", "4-1", "4-3", "4-4", "4-5", "4-6", "4-7", "2-11", "1-22", "1-23", "1-24", "1-25", "1-26", "1-27"]);
 let DEEP = null, DEEP_LOADING = null;
 function loadDeep(){
   if (!DEEP_LOADING){
@@ -1402,6 +1397,9 @@ const SYNS = [
   [/학교\s*운영\s*위원|학운위|운영\s*위원(회|장)?|운영위(?!원)|(학부모|교원|지역)\s*위원|위원장\s*(선출|선거)|선출\s*관리\s*위원|선관위|결격\s*사유|발전\s*기금|운영\s*지원비|심의\s*(안건|결과|사항|대상|생략)|안건\s*(심의|상정|발의)|재\s*심의|서면\s*(보고|심의)|정족수|가부\s*동수|일사\s*부재의|소집\s*(공고|통지)|회의록\s*(공개|비공개)|급식\s*소\s*위원회|소\s*위원회|본\s*예산\s*심의|예산안?\s*심의/, "학운위^3 학교운영위원회"],
   /* 학교회계·예산(예산서·품의·이전용·이월·여비·강사수당·업무추진비) → 학교회계 한눈에. 학운위의 예산 '심의'는 위 학운위 */
   [/학교\s*회계|학교\s*예산|예산\s*(요구서|편성|서|집행|과목|잔액|남|조정|현액|통제|전용|이용|옮기|쓰는|사용|모자|부족|초과|부서)|남은\s*예산|예산이?\s*(남|모자|부족)|산출\s*기초|본\s*예산\s*편성|추가\s*경정|추경(?![\s\S]*(심의|학운위|운영\s*위))|결산\s*(서|제출|작성|공개|철)|성립\s*전|간주\s*처리|명시\s*이월|사고\s*이월|계속비|불용|잉여금|순세계|이\s*·?\s*전용|(이용|전용).{0,8}(전용|이용)|예산.{0,10}(이용|전용)|예비비|품의|지출\s*품의|에듀\s*파인|k\s*-?\s*에듀|목적\s*사업비|기본\s*운영비|학교\s*운영비|표준\s*운영비|총액\s*배분|가산금|수익자\s*부담|업무\s*추진비|간담회\s*(비|비용|단가|한도)|직책급|강사\s*(수당|료|비)|외부\s*강사|원고료\s*(지급|얼마|단가|기준)|여비|출장비|일비|숙박비|참석\s*수당|심사\s*수당|일\s*·?\s*숙직비|비목|세입|세출|출납\s*폐쇄|출납\s*검사|회계\s*연도|예산\s*현액|집행\s*잔액|반납|클린\s*재정|재정\s*운용|세금\s*계산서|(여비|출장비|출장|강사).{0,10}(정산|영수증|증빙|계산)|증빙\s*(서류|자료)?.{0,10}(요구|과도|너무|행정실)|(간식|다과|식비|회식).{0,10}(예산|단가|비목|얼마|과목)|(행정실|회계\s*담당).{0,12}(서류|증빙|영수증|떠넘|요구)/i, "학교회계^3 예산"],
+  /* 학교기록물(등록·편철·이관·폐기·시청각·문서고) → 학교기록물 한눈에. 회의록 '쓰는 법'은 공문 가이드, 학운위 회의록 '공개'는 학운위 */
+  [/기록\s*물|기록\s*관(?!리\s*기준)|기록\s*관리|공공\s*기록|생산\s*현황|문서\s*고|편철|단위\s*과제|과제\s*카드|색인\s*목록|시청각|문서\s*등록\s*대장|등록\s*번호\s*(표기|적|쓰)|비\s*전자\s*(문서|기록)|분리\s*등록|첨부물|보존\s*기간|이관|발간\s*등록|행정\s*박물|관인|(행사|입학식|졸업식|운동회|체험\s*학습|학예회|축제|수업\s*공개)\s*(사진|영상|동영상).{0,14}(등록|기안|남기|남겨|보관|보존|올려야|에듀\s*파인)|(사진|영상|동영상).{0,10}(기록물|기안문|에듀\s*파인에|문서\s*등록)|졸업\s*앨범.{0,8}(등록|보관|기록)|(원본|스캔).{0,12}(버려|버리|보관|보존|폐기|파기)|(출석부|수행\s*평가지|답안지|평가\s*원안|동의서|신청서|설문지|보건\s*일지|급식\s*일지|운행\s*일지|대장|회의록).{0,12}(버려|버리|보관|보존|폐기|파기|기록물|스캔|종이)|(서류|문서).{0,8}(폐기|파기|보관\s*기간|보존\s*기간|버려)|(붙임|첨부)\s*(파일)?.{0,8}(암호|비밀\s*번호|압축)|문서\s*제목.{0,10}(수정|고치|바꾸)/, "기록물^3 학교기록물"],
+  [/(수행\s*평가지|평가\s*원안|답안지|시험지|출석부|동의서|설문지|보건\s*일지|급식\s*일지|회의록).{0,12}(보관|보존|폐기|파기|버려|버리|기록물|등록해)|서면\s*회의|회의.{0,6}녹음|녹음.{0,10}기록물/, "기록물^4"],
   [/승진|교감\s*(이\s*)?(되|으로|승진)|교장\s*(이\s*)?되|가산점|근무\s*평정|근평|경력\s*평정|휴직.*(경력|영향)/, "승진 교감 가산점"],
   [/청탁|김영란|선물|상품권|촌지|금품|접대|갑질|청렴|부패|뇌물|쿠폰|기프티콘|답례|감사\s*(표시|선물)|성의/, "청렴^2 청탁금지법"],
   /* 학적·출결·체험학습·감염병 */
@@ -2029,7 +2027,7 @@ function renderQuick(items){
     if (tp){
       const u = topicUrl(tp), p = partOf(SITES.find(s => keyOf(s) === tp.site).p);
       $("#mtitle").innerHTML = `체험학습 사고 <span class="mmon">${esc(tp.name)}</span>`;
-      $("#mnote").textContent = "지금 바로 할 일입니다. 누르면 대처 전체가 새 창으로 열립니다(Enter도 됩니다).";
+      $("#mnote").textContent = "지금 바로 할 일입니다. 누르면 대처 전체가 새 창으로 열립니다.";
       $("#mlist").innerHTML = `<a class="mcard best topic" href="${esc(u)}" target="_blank" rel="noopener" style="--k:${p.color};--kl:${p.light}">
           <span class="mb">가장 잘 맞는 항목 · ${TOPIC_LV[tp.lv]}</span><span class="mt">${esc(tp.name)}</span>
           <ol class="mnow">${tp.now.map(x => `<li>${esc(x)}</li>`).join("")}</ol><span class="ma" aria-hidden="true">›</span></a>`
@@ -2040,7 +2038,7 @@ function renderQuick(items){
     const dq = CUR_DEEP.filter(x => !items.some(s => keyOf(s) === x.key));
     if (dq.length && (!items.length || RANKWEAK)){
       $("#mtitle").innerHTML = `도구 안에서 <span class="mmon">찾았습니다</span>`;
-      $("#mnote").textContent = "도구 이름에는 없지만, 아래 도구 안에 나오는 말입니다. 누르면 새 창으로 열립니다(Enter도 됩니다).";
+      $("#mnote").textContent = "도구 이름에는 없지만, 아래 도구 안에 나오는 말입니다. 누르면 새 창으로 열립니다.";
       $("#mlist").innerHTML = dq.slice(0, 3).map((h, i) => { const p = partOf(h.s.p);
         return `<a class="mcard${i === 0 ? " best" : ""}" href="${esc(deepUrl(h))}" target="_blank" rel="noopener" style="--k:${p.color};--kl:${p.light}">
           ${i === 0 ? `<span class="mb">도구 안의 내용 · ${h.cnt}곳</span>` : ""}<span class="mt">${esc(i === 0 ? h.s.t : h.s.tag)}</span><span class="mm">${deepSnip(h, i === 0 ? 110 : 60)}</span><span class="ma" aria-hidden="true">›</span></a>`; }).join("")
@@ -2053,7 +2051,7 @@ function renderQuick(items){
       $("#mlist").innerHTML = items.slice(0, 4).map(s => mcard(s)).join("");
     } else if (items.length){
       $("#mtitle").innerHTML = `검색 결과 <span class="mmon">${items.length}개</span>`;
-      $("#mnote").textContent = "질문과 잘 맞는 순서입니다. Enter(검색 키)를 누르면 첫 번째 도구로 갑니다.";
+      $("#mnote").textContent = "질문과 잘 맞는 순서입니다. Enter(↑)를 누르면 길잡이가 골라서 대답해 줍니다.";
       $("#mlist").innerHTML = mcard(items[0], true) + items.slice(1, 4).map(s => mcard(s)).join("")
         + `<button type="button" class="mall" data-scroll="list">결과 ${items.length}개 모두 보기 ↓</button>`;
     } else {
@@ -2083,20 +2081,16 @@ $("#tocmini").innerHTML = PARTS.map(p =>
    「해 보기」를 누르면 그 기능이 실제로 한 번 실행됩니다. */
 const HAS_KEYS = !!(window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
 const TIPS = [
-  { id:"sentence", short:"문장으로 검색", text:"검색창에 문장 그대로 물어도 찾아요",
-    act:() => tryQuery("보결은 누가 들어가요?", "문장 그대로 찾았습니다. 낱말 하나만 넣어도 됩니다") },
   { id:"deep", short:"도구 안 내용까지 찾기", text:"도구 이름에 없는 말도 도구 안 내용까지 찾아, 그 자리를 바로 열어 줘요",
     act:() => tryQuery("학급감축", "도구 안의 내용까지 찾았습니다. 카드를 누르면 그 조항이 바로 열립니다") },
-  { id:"chat", short:"길잡이에게 묻기", text:"오른쪽 아래 길잡이에게 상황을 말하면 도구를 골라 줘요",
-    act:() => chatOpen() },
+  { id:"chat", short:"문장으로 묻기", text:"길잡이 창에 상황을 문장으로 말하면 도구를 골라 줘요",
+    act:() => askGuide("학생이 일주일째 연락이 안 돼요") },
   { id:"map", short:"색깔 칸 지도", text:"색깔 칸 하나가 도구 하나예요. 누르면 그 도구로 바로 가요",
     act:hintMap },
-  MONTHLY[MONTH_NO] ? { id:"monthly", short:"이달에 많이 찾은 도구", text:`검색창 아래에 ${MONTH_NO}월에 많이 찾은 도구와 이달 추천 도구를 모아 두었어요`,
+  MONTHLY[MONTH_NO] ? { id:"monthly", short:"이달에 많이 찾은 도구", text:`길잡이 창 아래에 ${MONTH_NO}월에 많이 찾은 도구와 이달 추천 도구를 모아 두었어요`,
     act:hintMonthly } : null,
-  { id:"enter", short:"Enter로 바로 가기", text:"검색하고 Enter를 누르면 가장 잘 맞는 도구로 곧장 가요",
-    act:() => tryQuery("학생이 일주일째 연락이 안 돼요", "이제 Enter(검색 키)를 눌러 보세요", true) },
-  HAS_KEYS ? { id:"slash", short:"/ 키로 검색", btn:"해 보기", text:"화면 어디서든 / 키를 누르면 검색창으로 바로 가요",
-    act:() => focusSearch("이제 어디서든 / 키를 누르면 이 검색창으로 옵니다") } : null,
+  HAS_KEYS ? { id:"slash", short:"/ 키로 검색", btn:"해 보기", text:"화면 어디서든 / 키를 누르면 길잡이 창으로 바로 가요",
+    act:() => focusSearch("이제 어디서든 / 키를 누르면 이 길잡이 창으로 옵니다") } : null,
   { id:"news", short:"새 소식 모아 보기", btn:"새 소식 열기", text:"새로 들어오거나 바뀐 도구는 맨 위 「새 소식」에 모여요",
     act:() => openNews() },
   { id:"qr", short:"QR로 공유", text:"연수나 회의 때는 카드의 「QR로 공유」를 화면에 띄워 보세요",
@@ -2126,6 +2120,7 @@ function runTip(id){
   t.act();
 }
 function tryQuery(ex, msg, focus){
+  heroEl.classList.remove("answered");
   qEl.value = ex; query = ex; clearEl.classList.add("on"); render(); saveView();
   if (!DEEP) loadDeep().then(() => { if (query === ex) render(); });
   const row = document.querySelector(".searchrow"), bar = document.querySelector(".topbar").offsetHeight;
@@ -2141,6 +2136,7 @@ function hintMap(){
   setTimeout(() => m.classList.remove("hint"), 2600);
 }
 function hintMonthly(){
+  heroEl.classList.remove("answered");
   if (query){ qEl.value = ""; query = ""; clearEl.classList.remove("on"); render(); saveView(); }
   const box = $("#monthly"); if (box.hidden) return;
   const bar = document.querySelector(".topbar").offsetHeight;
@@ -2229,15 +2225,15 @@ const CHAT_EX = ["학생이 일주일째 연락이 안 돼요", "학급 감축�
 const toolChips = (arr, lab) => arr.length ? `<span class="lb">${lab}</span>` + arr.map(s => `<button type="button" data-go="${keyOf(s)}" title="${esc(s.store || s.t)}">${esc(s.t)}</button>`).join("") : "";
 $("#storelist").innerHTML = toolChips(SITES.filter(s => s.store), "서버 저장 " + SITES.filter(s => s.store).length + "개");
 $("#pclist").innerHTML = toolChips(SITES.filter(s => s.pc), "PC 권장 " + SITES.filter(s => s.pc).length + "개");
-$("#pcline").textContent = "PC 권장 도구 " + SITES.filter(s => s.pc).length + "개";
-$("#storeline").textContent = "‘서버 저장’ 표시가 있는 도구는 " + SITES.filter(s => s.store).length + "개뿐이에요";
+$("#pcline").textContent = "표를 넓게 봐야 하는 도구 " + SITES.filter(s => s.pc).length + "개예요.";
+$("#storeline").textContent = "‘서버 저장’ 표시가 있는 도구 " + SITES.filter(s => s.store).length + "개만 저장해요.";
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-chatq]"); if (!b) return;
-  chatOpen(); chatQuery(b.getAttribute("data-chatq"));
+  askGuide(b.getAttribute("data-chatq"));
 });
 function flashNote(id){
   const el = document.getElementById(id); if (!el) return;
-  const dt = el.querySelector("details"); if (dt) dt.open = true;
+  const dt = el.querySelector("details") || (el.closest("#notes") && $("#nmore")); if (dt) dt.open = true;
   const bar = document.querySelector(".topbar").offsetHeight;
   const r = el.getBoundingClientRect(), view = window.innerHeight - bar;
   if (r.top < bar + 8 || r.bottom > window.innerHeight - 8) fastScroll(Math.max(r.top + window.pageYOffset - bar - Math.max((view - r.height) * 0.4, 12), 0));
@@ -2268,7 +2264,7 @@ $("#howlist").addEventListener("click", e => {
   if (!e.target.closest("[data-tip]")) return;
   notesY = window.pageYOffset;
   setTimeout(() => {
-    if (notesY == null || $("#modal").classList.contains("on") || !chat.el.hidden) return;
+    if (notesY == null || $("#modal").classList.contains("on")) return;
     if (Math.abs(window.pageYOffset - notesY) < 300) return;
     hideBackMap();
     backNotes.classList.add("on"); backNotes.removeAttribute("aria-hidden"); backNotes.tabIndex = 0;
@@ -2293,26 +2289,20 @@ window.addEventListener("scroll", () => {
   el.hidden = false;
   el.addEventListener("click", openNews);
 })();
-/* 「이렇게 쓰면 편해요」: 팁을 네 묶음 카드로. 찾기·물어보기 카드에는 움직이는 예시 */
+/* 「길잡이 창 쓰는 법」: 카드 하나에 움직이는 예시와 팁 단추 */
 (function(){
   const T = id => TIPS.find(t => t.id === id);
   const ICON = {
     find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-    ask:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
+    ask:'<path d="M2.5 9h13v10h-13z"/><path d="M6.5 9V7h5v2"/><path d="M2.5 13.5h13"/><path d="M15 3h7v5h-3l-2 2V8h-2z"/>',
     pick:'<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
     share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>'
   };
   const G = [
-    { k:"find", t:"찾기", d:"낱말도 문장도 검색창에", c:"var(--c1)", ids:["sentence","deep","enter","slash"],
-      demo:`<button type="button" class="hdemo hsearch" data-tip="sentence" aria-label="문장으로 검색해 보기"><svg viewBox="0 0 24 24">${'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'}</svg><span class="ty" data-ty="보결은 누가 들어가요?|학급 감축되면 누가 전출 가요?|올해 만기인데 어디로 가야 하죠"></span><span class="cur"></span></button>` },
-    { k:"ask", t:"물어보기", d:"상황을 말하면 도구를 골라 줘요", c:"var(--c2)", ids:["chat"],
-      demo:`<button type="button" class="hdemo hchat" data-tip="chat" aria-label="길잡이에게 물어보기"><span class="bub me"><span class="ty" data-ty="${CHAT_EX.join("|")}"></span><span class="cur"></span></span><span class="bub bot">알맞은 도구를 찾아 드릴게요</span></button><div class="nlinks" id="chatex"></div>` },
-    { k:"pick", t:"고르기", d:"무엇을 쓸지 모를 때", c:"var(--c3)", ids:["monthly","map","news"],
-      demo:`<button type="button" class="hdemo htiles" data-tip="map" aria-label="색깔 칸 지도 보기">${PARTS.map(pt => SITES.filter(x => x.p === pt.id).slice(0, 6).map(x => `<i style="background:${pt.light}">${esc(x.tag)}</i>`).join("")).join("")}</button>` },
-    { k:"share", t:"나누기", d:"연수·회의·메신저로", c:"var(--c4)", ids:["qr","copyall","pc"],
-      demo:`<button type="button" class="hdemo hshare" data-tip="qr" aria-label="QR로 공유해 보기"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6zM14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z"/></svg><span><b>QR을 화면에 띄우면</b><br>연수 자리에서 휴대폰으로 바로 열어요</span></button>` }
+    { k:"ask", t:"길잡이 창 쓰는 법", d:"낱말만 쳐도 걸러지고, 문장으로 묻고 Enter(↑)면 골라 줘요", c:"var(--c1)", ids:["deep","monthly","qr","slash"],
+      demo:`<button type="button" class="hdemo hsearch" data-tip="chat" aria-label="길잡이에게 물어보기"><span class="ty" data-ty="학급감축|학생이 일주일째 연락이 안 돼요|행사 사진|학부모가 밤마다 문자를 보내요"></span><span class="cur"></span><span class="hsend" aria-hidden="true">↑</span></button>` }
   ];
-  const row = t => !t ? "" : `<li><button type="button" data-tip="${t.id}"><span>${t.id === "slash" ? '<kbd>/</kbd> 키로 검색창 열기' : esc(t.short)}</span><em>${esc(tipBtn(t))} ›</em></button></li>`;
+  const row = t => !t ? "" : `<li><button type="button" data-tip="${t.id}"><span>${t.id === "slash" ? '<kbd>/</kbd> 키로 길잡이 창 열기' : esc(t.short)}</span><em>${esc(tipBtn(t))} ›</em></button></li>`;
   $("#howlist").innerHTML = G.map(g => `<div class="hcard" style="--k:${g.c}">
       <div class="hh"><span class="hi"><svg viewBox="0 0 24 24">${ICON[g.k]}</svg></span><div><b>${g.t}</b><span>${g.d}</span></div></div>
       ${g.demo || ""}
@@ -2337,7 +2327,6 @@ window.addEventListener("scroll", () => {
     setTimeout(step, 500);
   });
 })();
-$("#chatex").innerHTML = `<span class="lb">눌러서 물어보기</span>` + CHAT_EX.map(q => `<button type="button" data-chatq="${esc(q)}">${esc(q)}</button>`).join("");
 
 renderStrip();
 updateNewsBadge();
@@ -2373,23 +2362,22 @@ function reportLink(name, url){
 }
 
 /* ── 검색 ── */
-const qEl = $("#q"), clearEl = $("#clear");
+const qEl = $("#q"), clearEl = $("#clear"), heroEl = document.querySelector(".hero");
 qEl.addEventListener("input", () => {
   query = qEl.value.trim();
   clearEl.classList.toggle("on", !!query);
-  if (query.length >= 6 && /\s/.test(query)) markTipDone("sentence");
+  heroEl.classList.remove("answered");
   if (!DEEP) loadDeep().then(() => { if (query) render(); });
   render(); saveView();
 });
-qEl.addEventListener("keydown", e => {
-  if (e.key !== "Enter" || e.isComposing) return;
+/* Enter(↑) = 길잡이에게 묻기. 곧장 여는 일은 대답 카드의 단추가 맡습니다 */
+$("#gform").addEventListener("submit", e => {
   e.preventDefault();
-  if (query && CUR_TOPIC){ markTipDone("enter"); trackOpen(topicUrl(CUR_TOPIC)); window.open(topicUrl(CUR_TOPIC), "_blank", "noopener"); return; }
-  const first = query && SITES.filter(match).sort((a, b) => ranked().get(keyOf(a)) - ranked().get(keyOf(b)))[0];
-  if (query && CUR_DEEP.length && (!first || RANKWEAK)){ markTipDone("enter"); trackOpen(deepUrl(CUR_DEEP[0])); window.open(deepUrl(CUR_DEEP[0]), "_blank", "noopener"); return; }
-  if (first){ markTipDone("enter"); qEl.blur(); goTo(keyOf(first)); }
+  const t = qEl.value.trim();
+  if (!t){ qEl.focus(); toast("상황이나 낱말을 먼저 적어 주세요"); return; }
+  askGuide(t);
 });
-clearEl.addEventListener("click", () => { qEl.value = ""; query = ""; clearEl.classList.remove("on"); render(); saveView(); qEl.focus(); });
+clearEl.addEventListener("click", () => { qEl.value = ""; query = ""; clearEl.classList.remove("on"); heroEl.classList.remove("answered"); render(); saveView(); qEl.focus(); });
 
 function resetAll(){
   qEl.value = ""; query = ""; fPart = "all";
@@ -2595,7 +2583,7 @@ const CHAT_MENU = [
   { label:"학적·전학", ask:"어떤 학적 업무인가요?", opts:[["전입·전출·유예·정원 외","1-20"],["외국 국적 학생","1-3"],["신입생 반편성","2-9"],["학년말 반편성","2-8"]] },
   { label:"학급·생활지도", ask:"어떤 상황인가요?", opts:[["문제행동 지도","4-4"],["친구 관계·소외","4-2"],["학급규칙 만들기","4-1"],["나 전달법 대화","4-3"],["통지표·생활기록부 문장","2-7"],["생활기록부 기재 점검","2-10"],["학생 목표 인증","2-6"],["AI 시대 수업·평가·서술형 채점","2-12"],["학급회의·전교학생회의 진행","2-11"]] },
   { label:"학부모·교권·학폭", ask:"어떤 일이 있었나요?", opts:[["학부모 상담 준비","4-5"],["상담인지 민원인지","4-6"],["교육활동 침해(교권)","1-14"],["학교폭력 사안","4-7"],["선물·청탁금지법","3-1"]] },
-  { label:"업무·행정", ask:"어떤 업무인가요?", opts:[["업무분장","1-19"],["다른 학교는 어떻게 하나","1-21"],["학교 옮기는 전보·희망 내신(광주 초등)","1-23"],["학교운영위원회(학운위) 안건·회의","1-24"],["학교회계·예산(품의·이월·여비·강사수당)","1-25"],["보결 배정","1-10"],["시간표","1-8"],["공문·회의록","1-12"],["인수인계","1-13"],["월중·주간계획","1-11"],["인사 내규","1-17"],["연수비 정산","1-4"],["음료 주문 취합","1-7"]] },
+  { label:"업무·행정", ask:"어떤 업무인가요?", opts:[["업무분장","1-19"],["다른 학교는 어떻게 하나","1-21"],["학교 옮기는 전보·희망 내신(광주 초등)","1-23"],["학교운영위원회(학운위) 안건·회의","1-24"],["학교회계·예산(품의·이월·여비·강사수당)","1-25"],["기록물 등록·행사 사진 남기기·이관","1-27"],["보결 배정","1-10"],["시간표","1-8"],["공문·회의록","1-12"],["인수인계","1-13"],["월중·주간계획","1-11"],["인사 내규","1-17"],["연수비 정산","1-4"],["음료 주문 취합","1-7"]] },
   { label:"연수", ask:"어떤 연수인가요?", opts:[["AI 시대 수업·평가(채점 실습)","2-12"],["바이브 코딩 연수","3-6"],["수업 역량 진단","3-4"],["AI·디지털 역량 진단","3-5"],["청렴 연수 게임","3-1"],["교육활동보호 용어","3-2"],["교권 사안 대응 연습","3-3"],["학부모 법정교육 안내","1-5"]] },
   { label:"보안·개인정보", ask:"어떤 상황인가요?", opts:[["이거 해도 되나요?(USB·사진·메일)","1-26"],["CCTV 영상 요청·설치","1-26"],["외부인 출입·수상한 사람","1-26"],["유출·분실·해킹 사고 대응","1-26"]] },
   { label:"안전·날씨", ask:"어떤 상황인가요?", opts:[["사고·응급·긴급 대응","1-6"],["체험학습 중 사고 9가지","tplist:"],["미세먼지·폭염, 밖에 나가도 될까","2-5"],["감염병 등교중지","2-4"]] }
@@ -2609,13 +2597,16 @@ const CHAT_ASK = [
   [/반\s*편성|반\s*배정/, /신입|1\s*학년|예비|내년|학년말|재학생|기준/, { ask:"누구의 반편성인가요?", opts:[["재학생 학년말 반편성","2-8"],["신입생 반편성","2-9"]] }],
   [/교권|침해/, /용어|퀴즈|연습|사례|욕|전화|문자/, { ask:"무엇이 필요하세요?", opts:[["지금 일어난 일 판별·대응","1-14"],["연수용 사례 대응 연습","3-3"],["법률 용어 익히기","3-2"]] }],
   [/생활\s*기록부|생기부|학생부|통지표/, /학교\s*폭력|학폭|가해|피해|[1-9]\s*호|조치|유보|점검|검토|오류|기재\s*요령|금지|문장|쓰기|쓰는|작성|세특|행동/, { ask:"무엇이 필요하세요?", opts:[["관찰 기록을 문장으로 쓰기","2-7"],["다 쓴 기록을 기재요령으로 점검","2-10"]] }],
-  [/회의(?!록)/, /학급|전교|학생|자치|대의원|다모임|사회자|의장|안건|공문|기안|교직원|협의회|위원회|인사|자문|회의록|학운위|운영위/, { ask:"어떤 회의인가요?", opts:[["학급회의·전교학생회의 진행","2-11"],["학교운영위원회(학운위) 회의","1-24"],["회의록·공문 쓰기","1-12"],["다른 학교는 어떻게 정했나","1-21"]] }],
+  [/회의(?!록)/, /기록\s*물|녹음|서면|학급|전교|학생|자치|대의원|다모임|사회자|의장|안건|공문|기안|교직원|협의회|위원회|인사|자문|회의록|학운위|운영위/, { ask:"어떤 회의인가요?", opts:[["학급회의·전교학생회의 진행","2-11"],["학교운영위원회(학운위) 회의","1-24"],["회의록·공문 쓰기","1-12"],["다른 학교는 어떻게 정했나","1-21"]] }],
   [/유예/, /취학|입학|학적|학생|아이|자녀|전보|내신|만기|교사|혁신|육아|휴직|복직|교감/, { ask:"어떤 유예인가요?", opts:[["교사 전보 유예","1-23"],["학생 취학·입학 유예(학적)","1-20"]] }],
   [/동점자/, /전보|내신|서열|희망|학년|부장|담임|내규|교내|보직/, { ask:"어떤 동점자 순위인가요?", opts:[["교육지원청 전보 서열의 동점자","1-23"],["교내 인사(학년·부장 배정)의 동점자","1-17"]] }],
   [/평가/, /ai|인공|챗|지피티|gpt|서술|논술|수행|과정|중심|계획|통지|결과|기록|기준|방법|시기|채점|루브릭|문항|출제|피드백|프롬프트|역량|진단|근평|다면|성과|자체|학교\s*평가|교원\s*평가|학생부|생기부|통지표/i, { ask:"어떤 평가인가요?", opts:[["학생 평가(AI 시대 서술형·수행평가)","2-12"],["내 수업 역량 진단","3-4"],["AI·디지털 수업 역량 진단","3-5"],["학생부·통지표 기록","2-7"]] }],
   [/연수/, /비|정산|영수증|코딩|바이브|ai|디지털|수업|청렴|교권|41|방학|법정|학부모|휴직|유학|대학원|자율|영전강|원어민|영어\s*회화|근무지\s*외|강사/i, 6],
   [/cctv|씨씨\s*(티비|tv)/i, /학폭|학교\s*폭력|맞았|때렸|싸움|다툼|괴롭|열람|보여|청구|경찰|설치|교체|증설|옮기|방향|녹음|대장|안내판|필수/i, { ask:"어떤 CCTV 일인가요?", opts:[["영상 열람 요청·설치·관리(학교보안)","1-26"],["학교폭력 사안의 CCTV 확인","4-7"]] }],
   [/^\s*예산\s*(이|은|는|을|요)?\s*[?？]?\s*$/, /^$/, { ask:"어떤 예산 이야기인가요?", opts:[["예산 쓰는 법·품의·전용·이월(학교회계)","1-25"],["학교운영위원회의 예산 심의","1-24"]] }],
+  [/사진|동영상|영상/, /등록|기안|기록물|보존|보관|이관|색인|에듀\s*파인|게시|올려|올리|누리집|홈페이지|밴드|sns|단체방|유튜브|동의|초상|명단|업체|cctv|씨씨|찍어도|찍지|촬영\s*(금지|해도)|유출|학폭|학교\s*폭력|증거|졸업\s*앨범|미세|날씨/i, { ask:"사진·영상의 무엇이 궁금하세요?", opts:[["행사 사진을 기록물로 등록(기안문 문안 만들기)","1-27"],["사진·영상을 누리집·밴드에 올려도 되는지(학교보안)","1-26"]] }],
+  [/회의록/, /쓰는|쓰기|작성|양식|예시|서식|공개|학운위|운영\s*위|등록|보존|보관|종이|스캔|녹음|서면|버려|폐기/, { ask:"회의록의 무엇이 궁금하세요?", opts:[["회의록 쓰는 법(공문·회의록 가이드)","1-12"],["회의록 등록·종이 원본 보존(학교기록물)","1-27"],["학운위 회의록 공개","1-24"]] }],
+  [/폐기|파기/, /usb|유에스비|저장\s*매체|하드|pc|컴퓨터|노트북|복합기|불용|기록물|서류|문서|보존\s*기간|동의서|출석부|원본|관인|개인\s*정보\s*파일/i, { ask:"무엇을 폐기하시나요?", opts:[["보존기간 지난 서류·기록물(학교기록물)","1-27"],["USB·PC·저장매체 폐기(학교보안)","1-26"]] }],
   [/정산/, /연수비|자율\s*연수|여비|출장|강사|수익자|체험|학부모|예산|회계|급식/, { ask:"무엇을 정산하시나요?", opts:[["출장 여비·학교 예산 정산","1-25"],["자율연수비 정산","1-4"]] }],
   [/출장/, /여비|출장비|일비|숙박|자가용|정산|41|구분|시간|이동|근무지|복무|초과|원어민|영전강|캠프/, { ask:"출장의 무엇이 궁금하세요?", opts:[["출장 구분·이동시간·41조(복무)","1-18"],["출장 여비 계산·정산(학교회계)","1-25"]] }],
   [/육아|가족\s*돌봄|돌봄|출산|임신/, /휴가|휴직|시간|수당|학생|학급|교실|늘봄|돌봄\s*교실|출결|결석|체험/, { ask:"며칠 쉬는 휴가인가요, 몇 달 이상 쉬는 휴직인가요?", opts:[["며칠 쉬는 휴가(육아시간·가족돌봄휴가·출산휴가)","1-2"],["몇 달~몇 년 쉬는 휴직(육아휴직 등)","1-22"]] }]
@@ -2627,11 +2618,12 @@ const CHAT_WHO = [
   [/신규|새로\s*온\s*(교사|선생)|처음\s*(온|발령)|초임/, "새로 오신 선생님께", ["2-1","1-2","4-5","2-11","1-12","1-25"]],
   [/학생\s*자치\s*(담당|업무|부장)|학생회\s*(담당|지도)|자치\s*담당/, "학생자치 담당 선생님께", ["2-11","4-1","4-3"]],
   [/(예산|회계)\s*(담당|업무|처음|초보)|사업\s*담당|품의(를|는)?\s*(처음|어떻게)/, "예산을 처음 맡은 선생님께", ["1-25","1-12","1-4"]],
-  [/교감|관리자|교장/, "교감·관리자께", ["1-10","1-19","1-17","1-14","1-24","1-25","1-26","1-22","1-23"]],
+  [/교감|관리자|교장/, "교감·관리자께", ["1-10","1-19","1-17","1-14","1-24","1-25","1-26","1-27","1-22","1-23"]],
   [/학운위\s*(담당|업무|간사)|운영\s*위원회\s*(담당|업무|간사)|행정\s*실장/, "학교운영위원회 담당자께", ["1-24","1-12","1-11"]],
   [/(학부모|지역)\s*위원(이|으로|을|에)?\s*(됐|되었|뽑|선출|처음|맡)|학운위\s*위원|운영\s*위원(이|으로)\s*(됐|되었|처음)/, "학교운영위원회 위원이 되신 분께", ["1-24","1-5"]],
   [/연구\s*(부장|담당|업무)|평가\s*(담당|업무|계)|교육\s*과정\s*(부장|담당)|수석\s*교사/, "연구·평가 담당 선생님께", ["2-12","3-4","3-5","2-7"]],
   [/보안\s*(담당|업무|담당관)|정보\s*보안\s*(담당|업무)|개인\s*정보\s*(보호\s*)?(담당|업무|책임자)|정보\s*부장|정보\s*담당/, "보안·개인정보 담당자께", ["1-26","1-12","1-13"]],
+  [/기록\s*물\s*(관리\s*)?(담당|책임자|업무)|기록\s*관리\s*(담당|업무|책임자)|문서\s*고\s*(담당|관리)|문서\s*(담당|업무\s*담당)/, "기록물관리책임자께", ["1-27","1-12","1-26"]],
   [/교무\s*부장|교무/, "교무 업무 담당께", ["1-11","1-8","1-19"]],
   [/학적\s*담당|학적/, "학적 담당자께", ["1-20","1-3","2-3"]],
   [/생활\s*(지도)?\s*부장|생활\s*부/, "생활지도 담당께", ["4-4","4-7","1-14"]],
@@ -2653,6 +2645,7 @@ const CHAT_WHEN = [
   [/체험\s*학습\s*철|소풍\s*철|봄\s*소풍|가을\s*소풍/, "체험학습 철에는", ["2-2","1-6","2-5"]],
   [/전보\s*(철|시기|기간)|내신\s*(철|시기|기간)|인사\s*(철|시기|발표)/, "전보 내신 시기에는", ["1-23","1-13","1-17"]],
   [/예산\s*(요구서|편성)\s*(철|시기|기간)?|회계\s*연도\s*말|결산\s*(철|시기|기간)|추경\s*(철|시기)/, "예산 편성·결산 시기에는", ["1-25","1-24","1-12"]],
+  [/(기록\s*물|문서).{0,6}(정리|이관|통보)|생산\s*현황|기록\s*물\s*(정리|이관)\s*(철|시기|기간)/, "기록물 정리·통보 시기에는", ["1-27","1-12"]],
   [/(연휴|명절|연말\s*연시|방학).{0,8}(보안|점검|문단속)|보안\s*점검\s*(철|시기)/, "연휴·방학 전 보안점검 때는", ["1-26","1-6"]],
   [/여름/, "여름에는", ["2-5","1-2","1-18"]],
   [/겨울/, "겨울에는", ["2-4","2-7","1-2"]]
@@ -2685,11 +2678,11 @@ const CHAT_INFO = [
   [/새로\s*(들어온|나온|생긴|추가|올라온)|신규\s*도구|최근\s*(도구|추가|나온)|신상|업데이트|새\s*소식|바뀐\s*(것|게|거|점|내용)|달라진|변경\s*(사항|내용|된)|뭐가\s*(바뀌|달라)/, () => newInfo()],
   [/많이\s*(쓰|찾|보|이용|누르|눌|클릭|열)|인기|순위|랭킹|급상승|요즘\s*(뜨|쓰|많이|찾)/, () => popInfo()],
   [/qr|큐알|공유|뿌리|퍼뜨|널리\s*알리|홍보|링크\s*(복사|보내|전달)|메신저|카톡으로\s*보내|단톡방?에\s*(올리|올려|공유|보내|뿌리)/i, () => ({ html:"도구 카드마다 <b>「링크 복사」</b>와 <b>「QR로 공유」</b> 버튼이 있어요. 모든 도구를 한꺼번에 보내려면 아래 버튼을 누르세요. 도구 이름과 주소가 글자로 복사되어 메신저에 그대로 붙일 수 있어요.", chips:[["전체 목록 복사하기","copyall"]] })],
-  [/책|도서|출판|출간/, () => ({ html:"여기 있는 도구 가운데 서른 개를 만든 이야기를 책으로 묶고 있어요. 지금 원고를 쓰는 중이고, 출간되면 「책 소개」에 링크가 올라가요.", chips:[["책 소개 보기","scroll:book"]] })],
+  [/(?<![대정방산지시])책(?!임|상|장|무|정|략)|도서(?!\s*(구입|관|실))|출판|출간/, () => ({ html:"여기 있는 도구 가운데 서른 개를 만든 이야기를 책으로 묶고 있어요. 지금 원고를 쓰는 중이고, 출간되면 「책 소개」에 링크가 올라가요.", chips:[["책 소개 보기","scroll:book"]] })],
   [/방문자|몇\s*명(이|이나)?\s*(왔|다녀|방문|들어)/, () => ({ html:"사이트 맨 아래에 <b>오늘·누적 방문자 수</b>가 나와요. 같은 기기는 하루에 한 번만 세요." })],
   [/(틀린|잘못된|오류|버그|안\s*맞는)\s*(것|게|내용|정보|부분)|제보|틀렸|고쳐\s*(주|줘)/, () => ({ html: REPORT_EMAIL ? `알려 주셔서 고마워요. <a href="mailto:${esc(REPORT_EMAIL)}">${esc(REPORT_EMAIL)}</a>로 어떤 도구의 어느 부분인지 적어 보내 주세요.` : "알려 주셔서 고마워요. 지금은 사이트 안에 제보 창구가 따로 없어요. 학교 연장통을 소개받은 경로(연수, 메신저 등)로 만든이에게 알려 주시면 고칠게요." })],
   [/만들어\s*(주|줄)\s*(세요|수|래)|새\s*도구\s*(만들|제안|요청)|이런\s*도구|도구\s*(제안|요청)/, () => ({ html:"좋은 생각이에요. 학교 연장통의 도구는 모두 학교에서 실제로 마주친 장면에서 시작됐어요. 필요한 도구가 있으면 만든이에게 그 장면을 들려주세요." })],
-  [/검색(은|을|하는|어떻게)|어떻게\s*찾/, () => ({ html:"맨 위 검색창에 낱말이나 문장을 그대로 넣으면 돼요. 예: <b>보결은 누가 들어가요?</b> Enter를 누르면 가장 잘 맞는 도구로 바로 가요. 이 길잡이에 물어보셔도 같아요." })],
+  [/검색(은|을|하는|어떻게)|어떻게\s*찾/, () => ({ html:"지금 이 길잡이 창에 낱말이나 문장을 그대로 넣으면 돼요. 예: <b>보결은 누가 들어가요?</b> 치는 동안 아래 도구가 바로 걸러지고, Enter(↑)를 누르면 제가 골라서 대답해요." })],
   [/한눈에\s*보기|칸(은|이|들)|타일/, () => ({ html:"첫 화면의 색깔 칸들이 <b>도구 지도</b>예요. 칸을 누르면 그 도구로 바로 이동해요. 휴대폰에서는 「한눈에 보기」를 펼치면 나와요." })],
   [/설치|우리\s*학교(에|용)\s*(도|따로)?|학교별/, () => ({ html:"도구마다 달라요. 대부분은 링크로 바로 쓰고, 일부 도구는 학교별로 따로 설치해 쓰는 안내가 있어요. 각 도구 화면의 안내를 확인해 주세요." })],
   [/오프라인|인터넷\s*(없|안|끊)|와이파이/, () => ({ html:"인터넷이 연결되어 있어야 써요." })],
@@ -2882,19 +2875,43 @@ function detailSentence(s, text){
 }
 /* CHAT-LOGIC-END */
 
-const chat = { el:$("#chat"), log:$("#chatlog"), q:$("#chatq"), pushed:false, started:false };
-function chatScroll(){ chat.log.scrollTop = chat.log.scrollHeight; }
+const chat = { box:$("#gans"), root:$("#chatlog"), log:null, q:qEl };
+function chatScroll(){}
+function chatTurn(){
+  chat.box.hidden = false; chatFold(false);
+  chat.root.querySelectorAll(".turn:not(.old)").forEach(t => t.classList.add("old"));
+  const old = chat.root.querySelectorAll(".turn");
+  for (let i = 0; i < old.length - 5; i++) old[i].remove();          /* 지난 대답은 다섯 줄까지만 */
+  const t = document.createElement("div"); t.className = "turn";
+  chat.root.appendChild(t); chat.log = t;
+}
+function chatFold(on){
+  chat.box.classList.toggle("folded", on);
+  const b = $("#gfold"); b.textContent = on ? "펼치기" : "접기"; b.setAttribute("aria-expanded", String(!on));
+}
+function topH(){ return document.querySelector(".topbar").offsetHeight; }
+/* 새 대답이 화면 밖이면 창이 위에 걸리도록 올려 줍니다 */
+function chatReveal(el){
+  if (!el) return;
+  const r = el.getBoundingClientRect(), vh = window.innerHeight;
+  if (r.top > vh * 0.62 || r.top < topH()){
+    const f = $("#gform").getBoundingClientRect();
+    const y = (r.top - f.top < vh * 0.45) ? f.top : r.top - 60;
+    window.scrollTo({ top: Math.max(y + window.pageYOffset - topH() - 12, 0), behavior: soften() ? "smooth" : "auto" });
+  }
+}
 function chatSay(html, who){
+  if (!chat.log) chatTurn();
   const d = document.createElement("div");
   d.className = "msg " + (who || "bot");
   d.innerHTML = html;
-  chat.log.appendChild(d); chatScroll();
+  chat.log.appendChild(d);
 }
 function chatChips(list){   /* list: [[글자, 동작, 흐리게], …] 동작 = go:키 | menu:번호 | home | again | q:질문 | copyall | scroll:id */
   const d = document.createElement("div");
   d.className = "ch-chips";
   d.innerHTML = list.map(([t, a, ghost]) => `<button type="button" class="${ghost ? "ghost" : ""}" data-ca="${esc(a)}">${esc(t)}</button>`).join("");
-  chat.log.appendChild(d); chatScroll();
+  chat.log.appendChild(d);
 }
 function chatCard(s, main, text){
   const p = partOf(s.p);
@@ -2908,7 +2925,7 @@ function chatCard(s, main, text){
     ${main ? `<p class="cc-d">${esc(s.d)}</p><p class="cc-f">${esc(factLine(s))}</p>` : ""}
     ${h ? `<p class="cc-d dsnip">${deepSnip(h, main ? 110 : 70)}</p>` : ""}
     <div class="cc-a"><a href="${esc(href)}" target="_blank" rel="noopener">${h ? "그 내용 바로 찾아 열기 ↗" : "바로 열기 ↗"}</a><button type="button" data-ca="list:${keyOf(s)}">목록에서 보기</button></div>`;
-  chat.log.appendChild(d); chatScroll();
+  chat.log.appendChild(d);
 }
 const MORE = [["다른 질문하기", "again", 1], ["처음으로", "home", 1]];
 /* 길잡이 속 도구 내용 카드 */
@@ -2921,7 +2938,7 @@ function chatDeepCard(h, main){
     <p class="cc-d dsnip">${deepSnip(h, 120)}</p>
     <p class="cc-f">이 도구 안 ${h.cnt}곳에 나옵니다${q ? "" : ` · 열린 뒤 ‘${esc(h.words.join(" "))}’를 찾아보세요`}</p>
     <div class="cc-a"><a href="${esc(u)}" target="_blank" rel="noopener">${q ? "그 내용 바로 찾아 열기 ↗" : "도구 열기 ↗"}</a></div>`;
-  chat.log.appendChild(d); chatScroll();
+  chat.log.appendChild(d);
 }
 /* 길잡이 속 사고 유형 카드 */
 function chatTopicCard(t){
@@ -2935,7 +2952,7 @@ function chatTopicCard(t){
     <ol class="cc-now">${t.now.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
     <p class="cc-f">「${esc(s.t)}」 안의 항목</p>
     <div class="cc-a"><a href="${esc(u)}" target="_blank" rel="noopener">대처 전체 보기 ↗</a><a class="ghost" href="${esc(topicUrl(t, "b"))}" target="_blank" rel="noopener">보고·안내 문구 ↗</a>${t.lv === "red" ? `<a class="ghost" href="tel:119">119 전화</a>` : ""}</div>`;
-  chat.log.appendChild(d); chatScroll();
+  chat.log.appendChild(d);
 }
 const EXAMPLES = ["학생이 일주일째 연락이 안 돼요", "체험학습에서 여러 명이 배가 아파요", "보결은 누가 들어가요?", "6학년으로 전학 왔는데 졸업할 수 있나요?", "학부모가 밤마다 문자를 보내요", "3월에 쓰면 좋은 도구는?", "남은 예산을 다른 데 써도 되나요?", "AI로 써 온 숙제, 어떻게 평가하죠?"];
 const menuChips = () => CHAT_MENU.map((m, i) => [m.label, "menu:" + i]);
@@ -2950,7 +2967,7 @@ function chatRender(plan, text){
     chatSay("많이 힘드시군요. 이 마음을 혼자 견디지 않으셔도 돼요.<br>지금 이야기할 사람이 필요하면 <b>자살예방 상담전화 109</b>에 전화해 주세요. 24시간 열려 있어요. 위급한 상황이면 <b>112</b>나 <b>119</b>에 바로 연락해 주세요.<br><br>학생에 관한 일이라면 혼자 판단하지 마시고, 학교 위기관리위원회·Wee 클래스와 함께 바로 대응해 주세요.");
     const d = document.createElement("div"); d.className = "ch-chips";
     d.innerHTML = `<a class="ch-call" href="tel:109">109에 전화하기</a><button type="button" class="ghost" data-ca="home">처음으로</button>`;
-    chat.log.appendChild(d); chatScroll();
+    chat.log.appendChild(d);
     return;
   }
   if (plan.empathy && plan.type !== "info") chatSay("많이 힘드셨겠어요. 도움이 될 만한 도구를 찾아볼게요.");
@@ -3021,55 +3038,91 @@ function chatRender(plan, text){
   }
 }
 function chatQuery(text){
+  chatTurn();
+  markTipDone("chat");
   chatSay(esc(text), "me");
+  const turn = chat.log;
   /* 도구 속 내용 색인을 아직 못 불러왔으면 기다렸다가 답합니다(없으면 바로) */
-  const go = () => chatRender(chatDecide(text), text);
+  const go = () => { chat.log = turn; chatRender(chatDecide(text), text); chatReveal(turn); };
+  if (!SIDX) buildSearchIndex();
   if (DEEP) go(); else loadDeep().then(go);
 }
+/* 길잡이 창에 글을 넣고 묻기(예시 단추·이용 안내에서도 이 길로) */
+function askGuide(text){
+  text = String(text || "").trim(); if (!text) return;
+  qEl.value = text; query = text; clearEl.classList.add("on");
+  render(); saveView();
+  heroEl.classList.add("answered");
+  chatQuery(text);
+}
 function chatAct(a){
+  if (!chat.log) chatTurn();
+  const mark = chat.log.lastElementChild;
   if (a.startsWith("menu:")){ const m = CHAT_MENU[+a.slice(5)]; chatSay(esc(m.label), "me"); chatRender({ type:"ask", ask:m.ask, opts:m.opts }); }
   else if (a.startsWith("go:")){ const s = siteBy(a.slice(3)); if (s){ chatSay(esc(s.m || s.tag), "me"); chatRender({ type:"tools", keys:[keyOf(s)] }); } }
-  else if (a.startsWith("q:")){ chatQuery(a.slice(2)); }
+  else if (a.startsWith("q:")){ askGuide(a.slice(2)); return; }
   else if (a.startsWith("tp:")){ const t = topicBy(a.slice(3)); if (t){ chatSay(esc(t.name), "me"); chatRender({ type:"topic", tp:t }); } }
   else if (a === "tplist:"){ chatSay("체험학습 중 사고", "me"); chatRender({ type:"ask", ask:"체험학습 중 어떤 사고인가요?", opts:TOPICS.map(t => [t.name, "tp:" + t.id]) }); }
   else if (a === "foodschool:"){ chatSay("학교 급식·교내예요", "me"); chatRender({ type:"foodschool" }); }
-  else if (a === "tel:119"){ location.href = "tel:119"; }
-  else if (a.startsWith("list:")){ const k = a.slice(5); if (isNarrow()) chatClose(); goTo(k); }
-  else if (a.startsWith("scroll:")){ if (isNarrow()) chatClose(); scrollToId(a.slice(7)); }
-  else if (a.startsWith("tip:") || a === "news"){
-    const fn = a === "news" ? openNews : () => runTip(a.slice(4));
-    if (isNarrow() && !chat.el.hidden){ const p = chat.pushed; chatClose(); thenAfterPop(p, fn); } else fn();
-  }
-  else if (a === "copyall"){ $("#copyall").click(); }
+  else if (a === "tel:119"){ location.href = "tel:119"; return; }
+  else if (a.startsWith("list:")){ goTo(a.slice(5)); return; }
+  else if (a.startsWith("scroll:")){ scrollToId(a.slice(7)); return; }
+  else if (a.startsWith("tip:")){ runTip(a.slice(4)); return; }
+  else if (a === "news"){ openNews(); return; }
+  else if (a === "copyall"){ $("#copyall").click(); return; }
   else if (a === "home"){ chatHome(); }
-  else if (a === "again"){ chatSay("네, 상황을 문장으로 적거나 아래에서 골라 주세요."); chatChips(menuChips()); chat.q.focus(); }
+  else if (a === "again"){
+    chatSay("네, 위 창에 상황을 문장으로 적거나 아래에서 골라 주세요."); chatChips(menuChips());
+    qEl.value = ""; query = ""; clearEl.classList.remove("on"); render(); saveView();
+    focusSearch(); return;
+  }
+  chatReveal(mark ? mark.nextElementSibling : chat.log.firstElementChild);
 }
-function chatOpen(){
-  if (!SIDX) buildSearchIndex();
-  loadDeep();
-  markTipDone("chat");
-  chat.el.hidden = false; $("#chatbtn").classList.add("hide");
-  if (!chat.started){ chat.started = true; chatHome(); }
-  try { history.pushState({ chat:1 }, "", cleanURL()); chat.pushed = true; } catch(err){ chat.pushed = false; }
-  if (!isNarrow()) chat.q.focus();
-}
-function chatClose(fromHistory){
-  if (chat.el.hidden) return;
-  chat.el.hidden = true; $("#chatbtn").classList.remove("hide");
-  if (chat.pushed && !fromHistory){ chat.pushed = false; try { history.back(); } catch(err){} }
-  else chat.pushed = false;
-  $("#chatbtn").focus({ preventScroll:true });
-}
-$("#chatbtn").addEventListener("click", chatOpen);
-$("#chatx").addEventListener("click", () => chatClose());
-chat.log.addEventListener("click", e => { const b = e.target.closest("[data-ca]"); if (b) chatAct(b.dataset.ca); });
-$("#chatform").addEventListener("submit", e => {
-  e.preventDefault();
-  const t = chat.q.value.trim(); if (!t) return;
-  chat.q.value = ""; chatQuery(t);
+function chatOpen(){ focusSearch(); }
+function chatClose(){}
+chat.root.addEventListener("click", e => {
+  const old = e.target.closest(".turn.old");
+  if (old){ old.classList.remove("old"); return; }
+  const b = e.target.closest("[data-ca]");
+  if (b){ chat.log = b.closest(".turn") || chat.log; chatAct(b.dataset.ca); }
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && !chat.el.hidden && !$("#modal").classList.contains("on")) chatClose(); });
-window.addEventListener("popstate", () => { if (!chat.el.hidden) chatClose(true); });
+$("#gfold").addEventListener("click", () => chatFold(!chat.box.classList.contains("folded")));
+$("#gwipe").addEventListener("click", () => { chat.root.innerHTML = ""; chat.log = null; chat.box.hidden = true; heroEl.classList.remove("answered"); qEl.focus(); });
+/* 오른쪽 아래 단추: 길잡이 창이 화면 위로 사라졌을 때만 */
+$("#chatbtn").addEventListener("click", () => focusSearch());
+if ("IntersectionObserver" in window){
+  new IntersectionObserver(es => {
+    const e = es[0], gone = !e.isIntersecting && e.boundingClientRect.top < 0;
+    $("#chatbtn").classList.toggle("hide", !gone);
+  }, { rootMargin: "-60px 0px 0px 0px" }).observe($("#gform"));
+}
+/* 길잡이 창 아래 예시: 철에 맞는 질문 셋 */
+const SEASON_EX = {
+  1:["졸업식 사진은 어떻게 남겨요?", "반 편성은 어떻게 해요?", "인사 내규 고치기"],
+  2:["졸업식 사진은 어떻게 남겨요?", "새 학년 시간표 만들기", "인사 내규 고치기"],
+  3:["보결은 누가 들어가요?", "학생이 일주일째 연락이 안 돼요", "학부모 상담 준비"],
+  4:["체험학습 신청 기한은?", "보결은 누가 들어가요?", "학부모가 밤마다 문자를 보내요"],
+  5:["체험학습에서 여러 명이 배가 아파요", "체험학습 신청 기한은?", "학부모가 밤마다 문자를 보내요"],
+  6:["폭염인데 야외활동 해도 돼요?", "학생이 일주일째 연락이 안 돼요", "남은 예산을 다른 데 써도 되나요?"],
+  7:["방학 중 근무일수 계산", "생활기록부 문장 쓰기", "남은 예산을 다른 데 써도 되나요?"],
+  8:["방학 중 근무일수 계산", "2학기 시간표 만들기", "보결은 누가 들어가요?"],
+  9:["학부모가 밤마다 문자를 보내요", "체험학습 신청 기한은?", "학생이 일주일째 연락이 안 돼요"],
+  10:["학교폭력 신고가 들어왔어요", "체험학습에서 여러 명이 배가 아파요", "학부모가 밤마다 문자를 보내요"],
+  11:["학급 감축되면 누가 전출 가요?", "생활기록부 문장 쓰기", "교감 승진 점수"],
+  12:["행사 사진은 어떻게 남겨요?", "학급 감축되면 누가 전출 가요?", "반 편성은 어떻게 해요?"]
+};
+const EX_NOW = SEASON_EX[MONTH_NO] || CHAT_EX, exBtns = EX_NOW.map(q => `<button type="button" data-chatq="${esc(q)}">${esc(q)}</button>`).join("");
+$("#gex").innerHTML = `<span class="lb">이렇게 물어보세요</span>` + exBtns;
+
+/* 비어 있을 때 바뀌는 보기 문장(움직임 줄이기 설정이면 멈춤) */
+(function(){
+  const list = EXAMPLES.slice(); let i = 0;
+  if (!soften()) return;
+  setInterval(() => {
+    if (qEl.value || document.activeElement === qEl || document.hidden) return;
+    i = (i + 1) % list.length; qEl.placeholder = "예: " + list[i];
+  }, 4200);
+})();
 
 /* ── 복사 & 알림 ── */
 function copy(text, msg){
