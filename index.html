@@ -102,6 +102,23 @@ a{color:inherit;}
 .turn.old > :first-child{display:block;align-self:flex-end;max-width:80%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.55;cursor:pointer;font-size:13px;padding:6px 11px;}
 .turn.old > :first-child:hover{opacity:.85;}
 .hero.answered #monthly{display:none;}
+/* 대화 중: 대답이 위, 입력칸이 아래(창 모양은 그대로) */
+.guide.talking{display:flex;flex-direction:column;}
+.guide.talking .g-ans{order:1;margin:0 0 14px;}
+.guide.talking .searchrow{order:2;width:100%;}
+.guide.talking .g-note{order:3;}
+.guide.talking .g-ex{display:none;}
+/* 치는 동안 나오는 작은 상자 */
+.monthly.searching.mini{max-width:560px;margin-top:var(--s3);padding:10px 14px;border:1px solid var(--line);border-radius:12px;}
+.monthly.mini h2{display:inline;font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:0;}
+.monthly.mini .mnote{display:inline;margin:0 0 0 6px;font-size:12.5px;}
+.monthly.mini .mlist{display:block;margin-top:4px;}
+.mrowi{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45;text-decoration:none;color:var(--ink-soft);min-height:40px;}
+.mrowi:first-child{border-top:0;}
+.mrowi b{flex:none;color:var(--k);font-size:13px;}
+.mrowi span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.mrowi i{font-style:normal;color:var(--k);}
+.mrowi:hover span{color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
 .searchrow{position:relative;max-width:560px;}
 .jline{margin:8px 0 0;padding:7px 10px;font-size:13.5px;line-height:1.5;background:var(--kl,#f3f4f1);border-radius:3px;}
 .jline b{display:block;font-size:12px;margin-bottom:1px;}
@@ -626,7 +643,7 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
           <span class="g-ic" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 8.5a3 3 0 0 1 3-3h16a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3h-8.5L10 27v-4.5H8a3 3 0 0 1-3-3z"/><path d="M10 12h12v7H10z" class="t"/><path d="M10 15h12" class="t"/><path d="M13.5 12v-1.6h5V12" class="h"/></svg></span>
           <div class="g-say">
             <span class="g-name">연장통 길잡이</span>
-            <p class="g-bub"><b>어떤 일로 오셨어요?</b>문장으로 물어보면 알맞은 도구를 골라 드려요.</p>
+            <p class="g-bub"><b>어떤 일로 오셨어요?</b>문장으로 물어보세요. 막연하면 되물어 가며 찾아 드려요.</p>
           </div>
         </div>
         <form class="searchrow" id="gform" role="search" autocomplete="off">
@@ -1439,6 +1456,7 @@ function deepSearch(q){
 }
 function deepUrl(h){
   if (!DEEP_QLINK.has(h.key)) return h.s.u;
+  const it = itemTitle(h.snip); if (it) return h.s.u + "?q=" + encodeURIComponent(it);   /* 항목은 이름을 넘겨야 그 항목이 펼쳐집니다 */
   const j = siteJump(h.s, h.orig); if (j) return j;
   if (DEEP_QFULL.has(h.key) && h.orig) return fullQUrl(h.s, h.orig);
   /* 낱말은 소문자로 맞춰 찾았지만, 도구에는 쓴 그대로(CCTV·NEIS 등) 넘깁니다 */
@@ -1938,6 +1956,8 @@ let QH_KEY = "", QH = new Map();
 function siteDeepHit(s, q){
   if (!DEEP || !q) return null;
   q = siteQ(s, q);
+  const jp = siteJump(s, q);      /* 바로 가기 화면이 정해져 있으면 그 화면 이름을 보여 줍니다 */
+  if (jp){ const w = decodeURIComponent(jp.split("?q=")[1]); return { key:keyOf(s), s, sc:1, cnt:1, snip:"‘" + w + "’ 화면이 바로 열려요", words:[w], orig:q }; }
   const key = keyOf(s);
   const full = deepSearch(q).find(x => x.key === key); if (full) return full;
   const d = DEEP.find(x => x.key === key); if (!d) return null;
@@ -2002,14 +2022,14 @@ function card(s, p){
 }
 
 /* 도구 속 내용 카드 — 그 말이 나오는 도구와 문장 한 줄 */
-let CUR_DEEP = [];
+let CUR_DEEP = [], CUR_ITEM = null;      /* CUR_ITEM: 질문에 딱 맞는 도구 속 항목 */
 function dcard(h){
-  const p = partOf(h.s.p), u = deepUrl(h), q = DEEP_QLINK.has(h.key);
+  const p = partOf(h.s.p), u = deepUrl(h), q = DEEP_QLINK.has(h.key), it = itemTitle(h.snip);
   return `<article class="item dcard" style="--k:${p.color};--kl:${p.light}" data-turl="${esc(u)}" data-url="${esc(u)}">
     <span class="tagrow"><span class="tagbadge" aria-hidden="true">${esc(h.s.tag)}</span><span class="dhint">도구 안의 내용</span></span>
-    <h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(h.s.t)}</a></h3>
-    <p class="desc dsnip">${deepSnip(h, 150)}</p>
-    <p class="who"><span>이 도구 안 ${h.cnt}곳에 나옵니다</span></p>
+    <h3><a href="${esc(u)}" target="_blank" rel="noopener">${esc(it || h.s.t)}</a></h3>
+    <p class="desc dsnip">${it ? esc(itemDesc(h.snip)) : deepSnip(h, 150)}</p>
+    <p class="who"><span>${it ? "「" + esc(h.s.t) + "」 안의 항목" : `이 도구 안 ${h.cnt}곳에 나옵니다`}</span></p>
     <div class="acts">
       <a class="pri" href="${esc(u)}" target="_blank" rel="noopener">${q ? "그 내용 바로 찾아 열기 ↗" : "도구 열기 ↗"}</a>
       ${q ? "" : `<span class="dtip">열린 뒤 ‘${esc(h.words.join(" "))}’를 찾아보세요</span>`}
@@ -2037,6 +2057,7 @@ function tcard(t){
 function render(){
   clearArrive();
   let h = "", total = 0;
+  { const f = query && fPart === "all" && DEEP ? findItem(query) : null; CUR_ITEM = f && f.h; }
   CUR_TOPIC = query && (fPart === "all" || fPart === "1") ? topicMatch(query) : null;
   /* 한 학생 배탈 결석 같은 출결 질문에는 식중독 카드를 띄우지 않습니다 */
   if (CUR_TOPIC && CUR_TOPIC.id === "food" && !TRIP_CTX.test(query) && /결석|조퇴|지각|출결|출석/.test(query) && !FOOD_GROUP.test(query)) CUR_TOPIC = null;
@@ -2082,7 +2103,7 @@ function render(){
   if (query && fPart === "all" && DEEP){
     const shown = new Set(query ? SITES.filter(match).map(keyOf) : []);
     if (CUR_TOPIC) shown.add(CUR_TOPIC.site);
-    CUR_DEEP = deepSearch(query).filter(x => !shown.has(x.key) || !total || RANKWEAK);
+    CUR_DEEP = deepSearch(query).filter(x => !(CUR_ITEM && x.key === CUR_ITEM.key)).filter(x => !shown.has(x.key) || !total || RANKWEAK);
   }
   if (CUR_DEEP.length){
     const block = `<p class="bestlabel${total ? " more" : ""}">도구 안 내용에서 찾은 말</p>
@@ -2095,6 +2116,13 @@ function render(){
         <p class="partdesc">도구 이름에는 없지만, 아래 도구 안에 이 말이 나옵니다.</p>${block}</div></section>`;
       total = CUR_DEEP.length;
     }
+  }
+  /* 딱 맞는 항목은 결과 맨 위에 */
+  if (CUR_ITEM){
+    const it = `<p class="bestlabel">가장 잘 맞는 항목</p><div class="grid best">${dcard(CUR_ITEM)}</div>`;
+    if (total) h = h.replace(/<p class="bestlabel">가장 잘 맞는 도구<\/p>|<p class="bestlabel more">도구 안 내용에서/, m => it + (m.includes("도구 안") ? m : `<p class="bestlabel more">함께 볼 만한 도구</p>`)).replace(/<span class="count">\d+개/, `<span class="count">${total + 1}개`);
+    else h = `<section class="part results" style="--k:var(--ink);--tint:#fff"><div class="wrap"><div class="partrule"></div><div class="parthead"><h2>검색 결과</h2><span class="count">1개</span></div>${it}</div></section>`;
+    total++;
   }
   if (!total){
     const near = query ? nearest(query) : [];
@@ -2122,17 +2150,20 @@ function render(){
   const hits = query ? SITES.filter(match).sort((a, b) => ranked().get(keyOf(a)) - ranked().get(keyOf(b))) : [];
   if (CUR_TOPIC){ const ts = SITES.find(s => keyOf(s) === CUR_TOPIC.site); const i = hits.indexOf(ts); if (i > 0) hits.splice(i, 1); if (ts && i !== 0) hits.unshift(ts); }
   renderQuick(hits);
-  const qc = $("#qcount"), qn = hits.length + (CUR_TOPIC ? 1 : 0) + CUR_DEEP.filter(x => !hits.some(s => keyOf(s) === x.key)).length;
-  qc.classList.toggle("on", !!query);
+  const qc = $("#qcount"), qn = hits.length + (CUR_TOPIC ? 1 : 0) + (CUR_ITEM && !hits.some(s => keyOf(s) === CUR_ITEM.key) ? 1 : 0) + CUR_DEEP.filter(x => !hits.some(s => keyOf(s) === x.key)).length;
+  const typing = !!query && !!qEl.value;      /* 보낸 뒤 빈 창에는 개수를 띄우지 않습니다 */
+  qc.classList.toggle("on", typing);
   qc.classList.toggle("zero", !!query && !qn);
   qc.textContent = query ? qn + "개" : "";
-  $("#q").classList.toggle("hasq", !!query);
+  $("#q").classList.toggle("hasq", typing);
   /* 오른쪽 타일: 맞는 칸은 진하게, 1순위는 이름표 띠에 */
+  const topKey = CUR_ITEM ? CUR_ITEM.key : hits.length ? keyOf(hits[0]) : "";
   document.querySelectorAll(".cell[data-go]").forEach(c => {
-    c.classList.toggle("hit", !!query && hits.some(s => keyOf(s) === c.dataset.go));
-    c.classList.toggle("top", !!query && hits.length > 0 && keyOf(hits[0]) === c.dataset.go);
+    if (c.dataset.go === topKey) c.classList.remove("dim");
+    c.classList.toggle("hit", !!query && c.dataset.go === topKey || !!query && hits.some(s => keyOf(s) === c.dataset.go));
+    c.classList.toggle("top", !!query && topKey === c.dataset.go);
   });
-  showLabel(query && hits.length ? document.querySelector(`.cell[data-go="${keyOf(hits[0])}"]`) : null);
+  showLabel(query && topKey ? document.querySelector(`.cell[data-go="${topKey}"]`) : null);
 }
 
 /* ══ 도구별 열람 횟수 ══════════════════════════════════════
@@ -2225,7 +2256,7 @@ function renderQuick(items){
   const box = $("#monthly");
   if (query){
     box.classList.add("searching");
-    box.hidden = false;
+    box.hidden = false; box.classList.remove("mini");
     const tp = CUR_TOPIC;
     if (tp){
       const u = topicUrl(tp), p = partOf(SITES.find(s => keyOf(s) === tp.site).p);
@@ -2238,33 +2269,20 @@ function renderQuick(items){
         + `<button type="button" class="mall" data-scroll="list">결과 ${items.length + 1}개 모두 보기 ↓</button>`;
       return;
     }
-    const dq = CUR_DEEP.filter(x => !items.some(s => keyOf(s) === x.key));
-    if (dq.length && (!items.length || RANKWEAK)){
-      $("#mtitle").innerHTML = `도구 안에서 <span class="mmon">찾았습니다</span>`;
-      $("#mnote").textContent = "도구 이름에는 없지만, 아래 도구 안에 나오는 말입니다. 누르면 새 창으로 열립니다.";
-      $("#mlist").innerHTML = dq.slice(0, 3).map((h, i) => { const p = partOf(h.s.p);
-        return `<a class="mcard${i === 0 ? " best" : ""}" href="${esc(deepUrl(h))}" target="_blank" rel="noopener" style="--k:${p.color};--kl:${p.light}">
-          ${i === 0 ? `<span class="mb">도구 안의 내용 · ${h.cnt}곳</span>` : ""}<span class="mt">${esc(i === 0 ? h.s.t : h.s.tag)}</span><span class="mm">${deepSnip(h, i === 0 ? 110 : 60)}</span><span class="ma" aria-hidden="true">›</span></a>`; }).join("")
-        + (items.length ? items.slice(0, 2).map(s => mcard(s)).join("") : "");
-      return;
-    }
-    if (items.length && RANKWEAK){
-      $("#mtitle").innerHTML = `딱 맞는 도구는 <span class="mmon">없습니다</span>`;
-      $("#mnote").textContent = "낱말이 일부 겹치는 도구입니다. ‘휴가’, ‘반편성’처럼 핵심 낱말로 다시 찾아보세요.";
-      $("#mlist").innerHTML = items.slice(0, 4).map(s => mcard(s)).join("");
-    } else if (items.length){
-      $("#mtitle").innerHTML = `검색 결과 <span class="mmon">${items.length}개</span>`;
-      $("#mnote").textContent = "질문과 잘 맞는 순서입니다. Enter(↑)를 누르면 길잡이가 골라서 대답해 줍니다.";
-      $("#mlist").innerHTML = mcard(items[0], true) + items.slice(1, 4).map(s => mcard(s)).join("")
-        + `<button type="button" class="mall" data-scroll="list">결과 ${items.length}개 모두 보기 ↓</button>`;
-    } else {
-      const near = nearest(query);
-      $("#mtitle").innerHTML = `찾는 낱말로는 <span class="mmon">없습니다</span>`;
-      $("#mnote").textContent = near.length ? "혹시 이 가운데 있을까요? ‘휴가’, ‘반편성’처럼 짧게 넣어도 됩니다." : "‘휴가’, ‘반편성’, ‘연수’처럼 짧게 넣어 보세요.";
-      $("#mlist").innerHTML = near.map(s => mcard(s)).join("");
-    }
+    /* 치는 동안에는 짧게: 가까운 것 셋만 한 줄씩. 자세한 대답은 Enter를 누른 뒤 길잡이가 합니다 */
+    box.classList.add("mini");
+    const rows = [], row = (key, href, tag, txt, c) => rows.push(`<a class="mrowi" data-key="${key}" href="${esc(href)}" target="_blank" rel="noopener" style="--k:${c}"><b>${esc(tag)}</b><span>${txt}</span><i aria-hidden="true">↗</i></a>`);
+    const drow = h => row(h.key, deepUrl(h), h.s.tag, itemTitle(h.snip) ? esc(itemTitle(h.snip)) : deepSnip(h, 60), partOf(h.s.p).color);
+    if (CUR_ITEM) drow(CUR_ITEM);
+    if (!items.length || RANKWEAK) CUR_DEEP.slice(0, 3).forEach(drow);
+    const near = items.length || rows.length ? items : nearest(query);
+    near.forEach(s => row(keyOf(s), toolHref(s), s.tag, esc(s.t), partOf(s.p).color));
+    $("#mtitle").textContent = items.length || rows.length ? "가까운 도구" : near.length ? "비슷한 도구" : "아직 가까운 도구가 없어요";
+    $("#mnote").textContent = "Enter(↑)를 누르면 길잡이가 대답해요.";
+    $("#mlist").innerHTML = rows.slice(0, 3).join("");
     return;
   }
+  box.classList.remove("mini");
   box.classList.remove("searching");
   const B = boxPicks(), M = MONTHLY[MONTH_NO];
   if (!B.list.length){ box.hidden = true; return; }
@@ -2502,7 +2520,7 @@ window.addEventListener("scroll", () => {
     share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8"/>'
   };
   const G = [
-    { k:"ask", t:"길잡이 창 쓰는 법", d:"낱말만 쳐도 걸러지고, 문장으로 묻고 Enter(↑)면 골라 줘요", c:"var(--c1)", ids:["deep","monthly","qr","slash"],
+    { k:"ask", t:"길잡이 창 쓰는 법", d:"묻고 Enter(↑)를 누르면 골라 주고, 막연하면 되물어요. 이어서 물어봐도 돼요", c:"var(--c1)", ids:["deep","monthly","qr","slash"],
       demo:`<button type="button" class="hdemo hsearch" data-tip="chat" aria-label="길잡이에게 물어보기"><span class="ty" data-ty="학급감축|학생이 일주일째 연락이 안 돼요|행사 사진|학부모가 밤마다 문자를 보내요"></span><span class="cur"></span><span class="hsend" aria-hidden="true">↑</span></button>` }
   ];
   const row = t => !t ? "" : `<li><button type="button" data-tip="${t.id}"><span>${t.id === "slash" ? '<kbd>/</kbd> 키로 길잡이 창 열기' : esc(t.short)}</span><em>${esc(tipBtn(t))} ›</em></button></li>`;
@@ -2578,7 +2596,7 @@ $("#gform").addEventListener("submit", e => {
   e.preventDefault();
   const t = qEl.value.trim();
   if (!t){ qEl.focus(); toast("상황이나 낱말을 먼저 적어 주세요"); return; }
-  askGuide(t);
+  askGuide(t, true);
 });
 clearEl.addEventListener("click", () => { qEl.value = ""; query = ""; clearEl.classList.remove("on"); heroEl.classList.remove("answered"); render(); saveView(); qEl.focus(); });
 
@@ -2616,7 +2634,7 @@ document.addEventListener("click", e => {
 });
 /* 제목 링크도 같은 안내를 거치게 */
 document.addEventListener("click", e => {
-  const a = e.target.closest(".item h3 a, a.mcard[data-key]"); if (!a) return;
+  const a = e.target.closest(".item h3 a, a.mcard[data-key], a.mrowi[data-key]"); if (!a) return;
   const s = SITES.find(x => keyOf(x) === (a.dataset.key || a.closest(".item").dataset.key));
   if (s && s.pc && isNarrow()){ e.preventDefault(); openModal("pc", s); }
 });
@@ -2986,6 +3004,148 @@ const EMO_HELP = [
 const FOOD_SIGN = /식중독|배탈|구토|토하|토해|토했|설사|복통|배가?\s*아/;
 const FOOD_GROUP = /여러|집단|명이|명\s*이상|모두|단체|전체|애들|아이들|학생들|몇\s*명|[2-9]\s*명|두\s*명|세\s*명|반\s*아이/;
 const FOOD_EAT = /급식|점심|저녁|아침|식사|먹고|먹은|먹었|음식|도시락|간식/;
+/* ══ 되묻기: ‘무엇에 대해’(주제)와 ‘무엇을 찾는지’(목적)를 나눠 봅니다 ══════════
+   주제만 있고 목적이 없으면 길잡이가 목적을 되묻습니다. 단추는 색인에 실제로 내용이 있는 것만 나옵니다.
+     label : 단추 글자        cue  : 질문·이어 쓴 말에 이 낱말이 있으면 그 목적
+     keys  : 찾아볼 도구(없으면 전체)   need : 찾은 문장에 꼭 있어야 하는 말
+   목적을 더하려면 여기에 한 줄을 넣으면 됩니다. */
+const ASPECTS = [
+  { id:"money", label:"예산·지원금", keys:["1-25"],
+    cue:/^(예산|비용|경비|단가|지원금|보조금|가산금|편성|품의|돈|금액|액수|비목|세부사업|유료|무료)|(수당|지원비|강사료)|^(?!준비|대비|구비|정비|설비|장비|예비|시비|소비|낭비|수비|겸비|완비|미비|불비)[가-힣]+비$/ },
+  { id:"record", label:"학생부·통지표 기록", keys:["2-10","2-7","4-7","2-1","2-2","1-20"],
+    cue:/^(학생부|생기부|생활기록부|통지표|세특|행발|기재)/, need:/학생부|생기부|생활기록부|통지표|기재|특기사항/ },
+  { id:"keep", label:"서류 보관·기록물", keys:["1-27"], cue:/^(기록물|보관|보존|폐기|파기|이관|분리등록)/ },
+  { id:"council", label:"학운위 심의", keys:["1-24"], cue:/^(심의|학운위|운영위|학교운영위원회)/, need:/^▶|심의|안건/ },
+  { id:"who", label:"담당 업무", keys:["1-19"], cue:/^(담당|업무분장|누구|누가)/ },
+  { id:"form", label:"서식·신청서", keys:"top", cue:/^(서식|양식|신청서|확인서|동의서|보고서|서류|제출)/, need:/서식|양식|신청서|확인서|동의서|보고서/ },
+  { id:"parent", label:"학부모 안내", keys:["4-7","4-4","2-1","2-2","2-4","2-13","2-3","1-5"], cue:/^(학부모|보호자|가정통신문|안내문)/, need:/학부모|보호자|가정통신문/ },
+  { id:"how", label:"절차·방법", cue:/^(절차|방법|순서|기준|규정|기한|기간)/ }
+];
+const aspectBy = id => ASPECTS.find(a => a.id === id);
+/* 같은 말 */
+const TOPIC_SAME = { "학폭":"학교폭력", "생기부":"생활기록부", "학운위":"학교운영위원회", "체험학습":"현장체험학습", "육휴":"육아휴직" };
+const VERBY = /(면|려면|해서|니까|나요|어요|아요|해요|돼요|까요|는데|지만|습니다|입니다|려고|도록|했어|됐어|와요|워요|져요|여요|려요|봐요|줘요|써요|네요|데요)$/;
+function tokensOf(text){ return qWords(text).filter(w => !STOP.has(w)).map(raw => ({ raw, w:stemKo(raw) })).filter(x => x.w && !STOP.has(x.w)); }
+const isAsk = x => DEEP_ASK.test(x.raw) || DEEP_ASK.test(x.w) || VERBY.test(x.raw);
+function aspectOf(text){
+  const ts = tokensOf(text);
+  /* ‘절차·방법·기간’은 흔한 말이라 거르지 않은 낱말에서 맨 나중에 봅니다 */
+  return ASPECTS.find(a => a.id !== "how" && ts.some(x => a.cue.test(x.w))) || (qWords(text).some(w => aspectBy("how").cue.test(w)) ? aspectBy("how") : null);
+}
+/* 주제 낱말: 목적·묻는 말을 뺀 것. 낱말마다 같은 말 묶음 [[분리학생, 분리], …] */
+function topicWords(text){
+  const pick = low => tokensOf(text).filter(x => x.w.length >= 2 && !isAsk(x) && !ASPECTS.some(a => a.cue.test(x.w)) && (low || !LOW.has(x.w)));
+  let ts = pick(false); if (!ts.length) ts = pick(true);
+  const out = [], seen = new Set();
+  ts.forEach(({ w }) => {
+    const v = [w]; if (TOPIC_SAME[w]) v.push(TOPIC_SAME[w]);
+    const m = w.match(/^(.{2,})(학생|아이)$/); if (m && ts.length >= 2) v.push(m[1]);
+    const id = TOPIC_SAME[w] || w; if (seen.has(id)) return; seen.add(id); out.push(v);
+  });
+  return out;
+}
+/* 낱말이 문장에 있는지. 두 글자 말은 낱말 첫머리일 때만(전보 ≠ 안전보건) */
+const wordRe = new Map();
+function hasWord(d, i, v){
+  if (!d.norm[i].includes(v)) return false;
+  if (v.length > 2) return true;
+  if (!wordRe.has(v)) wordRe.set(v, new RegExp("(^|[^가-힣a-z0-9])" + v, "i"));
+  return wordRe.get(v).test(d.list[i]);
+}
+/* ‘절차·방법’을 맡을 도구: 이름이나 검색어에 주제가 들어 있는 것 가운데 첫째 */
+function howSite(text){
+  const tw = topicWords(text); if (!tw.length) return null;
+  const x = rankSites(text).find(x => { const d = SIDX.find(d => d.s === x.s), hay = (d.T + " " + d.K).replace(/\s+/g, " "); return tw.some(vs => vs.some(v => hay.includes(v))); });
+  return x ? x.s : null;
+}
+/* 그 목적의 도구 안에서 주제에 맞는 문장(도구마다 하나). loose면 일부만 맞아도, 드문 낱말을 더 쳐 줍니다 */
+function aspectHits(a, tw, loose, keys, home){
+  if (!DEEP || !tw.length) return [];
+  const ks = keys || (a.keys === "top" ? (home ? [home] : []) : a.keys), out = [];
+  DEEP.forEach(d => {
+    if (ks && !ks.includes(d.key)) return;
+    const wt = tw.map(vs => { const df = d.norm.filter((n, i) => vs.some(v => hasWord(d, i, v))).length; return df ? Math.log((d.norm.length + 1) / df) : 0; });
+    let best = -1, bs = 0, bw = [], cnt = 0;
+    d.norm.forEach((n, i) => {
+      if (n.length < 5 || (a.need && !a.need.test(d.list[i]))) return;
+      let sc = 0; const ws = [];
+      tw.forEach((vs, j) => { const v = vs.find(x => hasWord(d, i, x)); if (v){ ws.push(v); sc += wt[j] + (v === vs[0] ? 0.2 : 0); } });
+      if (!ws.length || (!loose && ws.length < tw.length)) return;
+      const ti = itemTitle(d.list[i]), tn = ti.replace(/\s+/g, "");
+      /* 그 주제를 다루는 문장만: 항목 이름에 있거나 문장 앞쪽에 나올 것 */
+      if (!loose && (ti ? !ws.every(v => tn.includes(v)) : d.key !== home && !ws.some(v => n.indexOf(v) <= 14))) return;
+      cnt++;
+      if (ti && ws.every(v => tn.includes(v))) sc += 2 + (tn.startsWith(ws[0]) ? 0.5 : 0);
+      else if (ti) sc += 0.6;
+      sc -= Math.min(n.length, 160) / 200;
+      if (best < 0 || sc > bs){ bs = sc; best = i; bw = ws; }
+    });
+    if (best >= 0 && home === d.key) bs += 1;
+    if (best >= 0){ const words = [...new Set(bw)]; out.push({ d, key:d.key, s:d.s, sc:bs, cnt, snip:d.list[best], words, orig:words.join(" ") }); }
+  });
+  return out.sort((x, y) => y.sc - x.sc);
+}
+/* ‘▶ 묶음: 항목 이름 — 설명’ 꼴의 색인 문장에서 항목 이름 */
+function itemTitle(snip){ const m = String(snip).match(/^▶\s*[^:]*:\s*(.+?)(?:\s+—|$)/); return m ? m[1].trim() : ""; }
+const itemDesc = snip => { const i = String(snip).indexOf(" — "); return i < 0 ? "" : snip.slice(i + 3).trim(); };
+/* 질문에 딱 맞는 ‘도구 속 항목’ 하나. exact면 넣은 낱말이 모두 들어 있는 것 */
+function findItem(text){
+  if (!DEEP || mentioned(text).length || CHAT_INFO_HIT(text)) return null;
+  const tw = topicWords(text), all = deepWords(text); if (!tw.length) return null;
+  const has = (h, ws) => { const n = h.snip.toLowerCase().replace(/\s+/g, ""); return ws.every(w => n.includes(w)); };
+  const top = rankSites(text)[0], topKey = top ? keyOf(top.s) : "";
+  const td = DEEP.find(d => d.key === topKey);
+  /* 1순위 도구가 이미 그 낱말들을 한 문장에 담고 있으면 지금 답이 맞습니다(육아휴직 수당 → 휴직) */
+  const sx = top && SIDX.find(d => d.s === top.s);
+  if (sx && all.length && all.every(w => (sx.T + " " + sx.K).includes(w))) return null;
+  if (td && topKey !== "1-25" && all.length && td.norm.some(n => all.every(w => n.includes(w)))) return null;
+  const money = tokensOf(text).some(x => aspectBy("money").cue.test(x.w)) || /(^|\s)돈(\s|을|이|은|도|$)/.test(text);
+  if (money){
+    const h = aspectHits(aspectBy("money"), tw, false)[0];
+    if (h && !(topKey === "1-25" && (siteJump(h.s, text) || !itemTitle(h.snip) || !has(h, all)))) return { h, exact:has(h, all) };
+    return null;
+  }
+  if (all.length >= 2){
+    const h = deepSearch(text).find(x => itemTitle(x.snip) && x.key !== topKey && has(x, all));
+    if (h) return { h, exact:true };
+  }
+  return null;
+}
+const CHAT_INFO_HIT = text => CHAT_INFO.some(([re]) => re.test(text));
+/* 지금 주제로 고를 수 있는 목적 단추들. skip: 이미 보여 준 도구 */
+function aspectOpts(text, skip){
+  const tw = topicWords(text); if (!DEEP || !tw.length) return [];
+  const no = skip || new Set(), hs = howSite(text), home = hs ? keyOf(hs) : "", out = [];
+  if (hs && !no.has(home)) out.push([hs.m || hs.tag, "asp:how"]);
+  const used = new Set(home ? [home] : []);
+  ASPECTS.forEach(a => {
+    if (a.id === "how") return;
+    const h = aspectHits(a, tw, false, null, home).find(x => !no.has(x.key + "|" + x.snip) && (/^(record|form|parent)$/.test(a.id) || !used.has(x.key)));
+    if (h){ used.add(h.key); out.push([a.label, "asp:" + a.id]); }
+  });
+  return out.slice(0, 5);
+}
+/* 주제만 던진 짧은 말인지(‘학교폭력’, ‘학교폭력 분리학생’) */
+function isVague(text){
+  const ts = tokensOf(text);
+  return ts.length >= 1 && ts.length <= 2 && !/[?？]/.test(text) && !ts.some(isAsk) && !aspectOf(text) && qWords(text).length <= 3;
+}
+/* 앞 질문에 이어진 말인지 판단합니다: { asp } 목적만 말함 · { join } 앞 질문과 합침 · { miss } 아니라고 함 · { yes } · null 새 질문 */
+function followUp(text, ctx){
+  if (!ctx || !ctx.q) return null;
+  if (CRISIS.test(text) || ABUSE.test(text) || OFFTOPIC.test(text) || EMOTION.test(text) || topicMatch(text)) return null;
+  const t = text.trim();
+  if (/^(네|넵|예|응|맞아요?|맞습니다|찾았어요?|이거예요|이거네요)[.!~\s]*$/.test(t)) return { yes:true };
+  if (/^(아니(요|오|에요|예요)?|아뇨|없어요?|없는데요?|다른\s*(거|것|걸)(요|로)?|그거\s*말고(요)?|(찾는\s*게\s*)?(아니에요|아닌데요?|없어요))[.!~\s]*$/.test(t)) return { miss:true };
+  if (ctx.join) return { join:ctx.q + " " + t };
+  if (mentioned(t).length) return null;
+  const own = topicWords(t), asp = aspectOf(t), money = /(^|\s)돈/.test(t);
+  if (!own.length && (asp || money)) return { asp:(asp || aspectBy("money")).id };
+  if (/^(그럼|그러면|그리고|그건|그거|그게|거기|거기서|이어서|그중에)(\s|$)/.test(t)) return { join:ctx.q + " " + t.replace(/^\S+\s*/, "") };
+  /* 되물은 뒤에 적은 짧은 말은, 앞 질문과 합쳤을 때 딱 맞는 항목이 생기면 이어진 말로 봅니다 */
+  if (ctx.asked && qWords(t).length <= 3){ const f = findItem(ctx.q + " " + t); if (f && f.exact && !(findItem(t) || {}).exact) return { join:ctx.q + " " + t }; }
+  return null;
+}
 /* 질문 → 답의 설계도(화면 없이 판단만) */
 function chatDecide(text){
   const plan = { warn: looksPersonal(text) };
@@ -3054,12 +3214,17 @@ function chatDecideTools(text, plan){
     const rest = rankSites(text).map(x => x.s).filter(s => s !== ment[0]).slice(0, 1);
     return Object.assign(plan, { type:"tools", keys:[ment[0], ...rest].map(keyOf), detail:true, num:NUM_Q.test(text) });
   }
+  /* 도구 안에 딱 맞는 항목이 있으면 그것부터 */
+  const item = findItem(text);
+  if (item) return Object.assign(plan, { type:"item", hit:item.h, exact:item.exact });
   /* 짧고 애매하면 되묻기 */
   if (raw.length <= 3){
     for (const [has, not, o] of CHAT_ASK){
       if (has.test(text) && !not.test(text)){ const q = typeof o === "number" ? CHAT_MENU[o] : o; return Object.assign(plan, { type:"ask", ask:q.ask, opts:q.opts }); }
     }
   }
+  /* 주제만 있으면 무엇을 찾는지 되묻기: 고를 것이 셋 이상일 때 */
+  if (isVague(text)){ const o = aspectOpts(text); if (o.length >= 3) return Object.assign(plan, { type:"narrow", opts:o }); }
   const r = rankSites(text);
   const dh = deepSearch(text).filter(x => !r.slice(0, 3).some(y => keyOf(y.s) === x.key));
   if (!r.length) return Object.assign(plan, dh.length ? { type:"deep", hits:dh } : { type:"none" });   /* 글자 하나씩 맞춘 ‘가까운 도구’는 길잡이에서 쓰지 않습니다 */
@@ -3103,12 +3268,9 @@ function topH(){ return document.querySelector(".topbar").offsetHeight; }
 /* 새 대답이 화면 밖이면 창이 위에 걸리도록 올려 줍니다 */
 function chatReveal(el){
   if (!el) return;
-  const r = el.getBoundingClientRect(), vh = window.innerHeight;
-  if (r.top > vh * 0.62 || r.top < topH()){
-    const f = $("#gform").getBoundingClientRect();
-    const y = (r.top - f.top < vh * 0.45) ? f.top : r.top - 60;
-    window.scrollTo({ top: Math.max(y + window.pageYOffset - topH() - 12, 0), behavior: soften() ? "smooth" : "auto" });
-  }
+  const r = el.getBoundingClientRect(), end = $("#gform").getBoundingClientRect().bottom;
+  if (r.top >= topH() + 8 && end <= window.innerHeight - 8) return;      /* 대답과 입력칸이 다 보이면 그대로 */
+  window.scrollTo({ top: Math.max(r.top + window.pageYOffset - topH() - 12, 0), behavior: soften() ? "smooth" : "auto" });
 }
 function chatSay(html, who){
   if (!chat.log) chatTurn();
@@ -3124,6 +3286,7 @@ function chatChips(list){   /* list: [[글자, 동작, 흐리게], …] 동작 =
   chat.log.appendChild(d);
 }
 function chatCard(s, main, text){
+  noteShown(keyOf(s));
   const p = partOf(s.p);
   /* 질문 낱말이 이 도구 안에도 있고 ?q= 를 받는 도구면, 그 내용 자리로 바로 엽니다 */
   if (text) text = siteQ(s, text);
@@ -3140,17 +3303,72 @@ function chatCard(s, main, text){
     <div class="cc-a"><a href="${esc(href)}" target="_blank" rel="noopener">${h || full || jump ? "그 내용 바로 찾아 열기 ↗" : "바로 열기 ↗"}</a><button type="button" data-ca="list:${keyOf(s)}">목록에서 보기</button></div>`;
   chat.log.appendChild(d);
 }
+/* ── 이어 가는 대화 ── 대화 하나(turn)가 앞 질문(q)과 이미 보여 준 것(shown)을 기억합니다. 화면을 떠나면 사라집니다 */
+function noteShown(key, snip){ const c = chat.log && chat.log.ctx; if (c){ c.shown.add(key); if (snip) c.shown.add(key + "|" + snip); } }
+const topicLabel = text => { const w = tokensOf(text).filter(x => !isAsk(x) && !ASPECTS.some(a => a.cue.test(x.w))).map(x => x.w); return w.join(" ") || text; };
+/* 답 아래에 붙는 단추: 남은 목적 + 찾는 게 없어요 */
+function chatNarrow(say){
+  const c = chat.log.ctx; if (!c){ chatChips(MORE); return; }
+  const o = aspectOpts(c.q, c.shown).filter(x => !c.done.has(x[1])).slice(0, 4);
+  if (o.length && say) chatSay(say);
+  chatChips(o.concat([["찾는 게 없어요", "miss", 1], ["새로 물어보기", "again", 1]]));
+}
+/* 목적을 골랐거나 적었을 때 */
+function chatAspect(id){
+  const c = chat.log.ctx, a = aspectBy(id), tw = topicWords(c.q); c.done.add("asp:" + id);
+  if (id === "how"){
+    const s = howSite(c.q) || (rankSites(c.q)[0] || {}).s;
+    const h = s && DEEP_QLINK.has(keyOf(s)) ? aspectHits(a, tw, true, [keyOf(s)])[0] : null;
+    if (h && !DEEP_QFULL.has(h.key)){ chatSay("이 도구에서 확인할 수 있어요."); chatDeepCard(h, true); chatNarrow("다른 내용을 찾으셨다면 골라 주세요."); }
+    else if (s) chatRender({ type:"tools", keys:[keyOf(s)], detail:true }, c.q);
+    else chatMiss();
+    return;
+  }
+  const hs = howSite(c.q), home = hs ? keyOf(hs) : "", seen = h => c.shown.has(h.key + "|" + h.snip);
+  const all = aspectHits(a, tw, false, null, home), strict = all.filter(h => !seen(h));
+  if (all.length && !strict.length){ chatSay("방금 보여 드린 항목이 그 내용이에요. 카드의 단추를 누르면 바로 열려요."); chatNarrow("다른 내용이라면 골라 주세요."); return; }
+  const hits = strict.length ? strict : aspectHits(a, tw, true, null, home).filter(h => !seen(h)).slice(0, 1);
+  if (!hits.length){ chatSay(`‘${esc(topicLabel(c.q))}’의 ${esc(a.label)} 내용은 연장통에서 찾지 못했어요.`); chatNarrow("다른 쪽은 이런 것이 있어요."); return; }
+  chatRender({ type:"item", hit:hits[0], more:hits.slice(1, 2), exact:false, asp:a }, c.q);
+}
+/* 찾는 게 없다고 하면: 아직 안 보여 준 것 두 개씩, 두 번까지 */
+function chatMiss(){
+  const c = chat.log.ctx; if (!c){ chatHome(); return; }
+  c.miss++;
+  const tw = topicWords(c.q), pool = [], seen = new Set();
+  const add = h => { const id = h.key + "|" + h.snip; if (!c.shown.has(id) && !seen.has(h.key)){ seen.add(h.key); pool.push(h); } };
+  const hs = howSite(c.q), home = hs ? keyOf(hs) : "";
+  if (c.miss <= 2){ deepSearch(c.q).forEach(add); ASPECTS.forEach(a => { if (a.id !== "how") aspectHits(a, tw, false, null, home).forEach(add); }); }
+  const tools = c.miss <= 2 ? rankSites(c.q).map(x => x.s).filter(s => !c.shown.has(keyOf(s)) && !seen.has(keyOf(s))) : [];
+  if (pool.length || tools.length){
+    chatSay("그럼 이런 내용은 어떠세요?");
+    pool.slice(0, 2).forEach(h => chatDeepCard(h));
+    if (pool.length < 2) tools.slice(0, 2 - pool.length).forEach(s => chatCard(s, false, c.q));
+    chatChips([["찾는 게 없어요", "miss", 1], ["직접 적을게요", "write", 1]]);
+    return;
+  }
+  c.join = false; c.q = "";
+  chatSay("연장통 안에서는 더 찾지 못했어요. 공문이나 지침에 나오는 낱말로 바꿔 적어 주시거나, 분야를 골라 주세요.");
+  chatChips(menuChips());
+}
+function chatWrite(){
+  const c = chat.log.ctx; if (!c || !c.q){ focusSearch(); return; }
+  c.join = true;
+  chatSay(`아래 칸에 찾는 내용을 조금 더 적어 주세요. ‘${esc(topicLabel(c.q))}’에 이어서 찾을게요.`);
+  try { qEl.focus({ preventScroll:true }); } catch(err){ qEl.focus(); }
+}
 const MORE = [["다른 질문하기", "again", 1], ["처음으로", "home", 1]];
 /* 길잡이 속 도구 내용 카드 */
 function chatDeepCard(h, main){
-  const p = partOf(h.s.p), u = deepUrl(h), q = DEEP_QLINK.has(h.key);
+  const p = partOf(h.s.p), u = deepUrl(h), q = DEEP_QLINK.has(h.key), it = itemTitle(h.snip);
+  noteShown(h.key, h.snip);
   const d = document.createElement("div");
   d.className = "ch-card" + (main ? " main" : "");
   d.style.setProperty("--k", p.color); d.style.setProperty("--kl", p.light);
-  d.innerHTML = `<span class="cc-k">${esc(h.s.tag)} · 도구 안의 내용</span><span class="cc-t">${esc(h.s.t)}</span>
-    <p class="cc-d dsnip">${deepSnip(h, 120)}</p>
-    <p class="cc-f">이 도구 안 ${h.cnt}곳에 나옵니다${q ? "" : ` · 열린 뒤 ‘${esc(h.words.join(" "))}’를 찾아보세요`}</p>
-    <div class="cc-a"><a href="${esc(u)}" target="_blank" rel="noopener">${q ? "그 내용 바로 찾아 열기 ↗" : "도구 열기 ↗"}</a></div>`;
+  d.innerHTML = `<span class="cc-k">${esc(it ? h.s.t : h.s.tag)} · 도구 안의 내용</span><span class="cc-t">${esc(it || h.s.t)}</span>
+    <p class="cc-d dsnip">${it ? esc(itemDesc(h.snip)) : deepSnip(h, 120)}</p>
+    ${it ? "" : `<p class="cc-f">이 도구 안 ${h.cnt}곳에 나옵니다${q ? "" : ` · 열린 뒤 ‘${esc(h.words.join(" "))}’를 찾아보세요`}</p>`}
+    <div class="cc-a"><a href="${esc(u)}" target="_blank" rel="noopener">${it ? "이 항목 바로 열기 ↗" : q ? "그 내용 바로 찾아 열기 ↗" : "도구 열기 ↗"}</a></div>`;
   chat.log.appendChild(d);
 }
 /* 길잡이 속 사고 유형 카드 */
@@ -3195,6 +3413,7 @@ function chatRender(plan, text){
       else chatChips(MORE);
       return;
     case "ask":
+      if (chat.log.ctx) chat.log.ctx.asked = true;
       chatSay(plan.ask);
       chatChips(plan.opts.map(([t, k]) => [t, k.includes(":") ? k : "go:" + k]).concat([["잘 모르겠어요", "again", 1]]));
       return;
@@ -3205,10 +3424,21 @@ function chatRender(plan, text){
       chatChips([["다른 사고 유형 보기", "tplist:"]].concat(MORE));
       return;
     }
+    case "item":
+      chatSay(plan.exact ? "딱 맞는 항목이 있어요. 이걸 찾으셨나요?" : `${esc((plan.asp || aspectBy("money")).label)} 쪽에서는 이 내용이 가장 가까워요. 이걸 찾으셨나요?`);
+      chatDeepCard(plan.hit, true);
+      (plan.more || []).forEach(h => chatDeepCard(h));
+      chatNarrow("다른 내용이라면 골라 주세요.");
+      return;
+    case "narrow":
+      if (chat.log.ctx) chat.log.ctx.asked = true;
+      chatSay(`‘${esc(topicLabel(text))}’에 대해 무엇을 찾으세요?`);
+      chatChips(plan.opts.concat([["직접 적을게요", "write", 1]]));
+      return;
     case "deep":
       chatSay("도구 이름에는 없지만, 이 도구 안에 그 내용이 있어요.");
       plan.hits.slice(0, 2).forEach((h, i) => chatDeepCard(h, i === 0));
-      chatChips(MORE);
+      chatNarrow();
       return;
     case "foodschool":
       chatSay("학교 급식·교내에서 생긴 식중독 대응은 아직 연장통에 따로 정리된 도구가 없어요. 어디서든 공통으로 먼저 할 일만 알려 드릴게요.<br>① 증상 학생을 따로 모으고 명단(증상·시작 시각·먹은 음식)을 적어요.<br>② 같은 증세가 2명 이상이면 식중독 의심 — 관리자에게 보고하고 관할 보건소·교육(지원)청에 바로 알려요.<br>③ 남은 음식·보존식은 버리지 말고 그대로 보관해요.<br>자세한 절차는 보건교사·영양(교)사와 함께 교육청 지침을 확인해 주세요.");
@@ -3246,36 +3476,58 @@ function chatRender(plan, text){
       chatSay(ds || (plan.num ? "정확한 일수·기한은 규정과 지침이 바뀔 수 있어요. 이 도구에서 확인해 주세요." : "이 도구가 가장 잘 맞아요."));
       chatCard(sites[0], true, text);
       if (sites.length > 1){ chatSay("함께 보면 좋은 도구예요."); sites.slice(1, 3).forEach(s => chatCard(s, false, text)); }
-      chatChips(MORE);
+      chatNarrow("다른 내용을 찾으셨다면 골라 주세요.");
     }
   }
 }
-function chatQuery(text){
-  chatTurn();
+function chatQuery(text, said, fu){
+  /* 이어진 말이면 같은 대화 안에 덧붙이고, 새 질문이면 새 대화를 엽니다 */
+  if (!fu){ chatTurn(); chat.log.ctx = { q:text, shown:new Set(), done:new Set(), miss:0 }; }
   markTipDone("chat");
-  chatSay(esc(text), "me");
-  const turn = chat.log;
+  chatSay(esc(said || text), "me");
+  const turn = chat.log, mine = turn.lastElementChild;
+  if (fu){
+    const c = turn.ctx; c.join = false;
+    if (fu.join){ c.q = fu.join; c.shown = new Set(); c.done = new Set(); c.miss = 0; }
+    turn.dataset.q = c.q;
+    if (fu.yes){ chatSay("다행이에요. 위 카드의 단추를 누르면 그 자리가 열려요."); chatChips([["새로 물어보기", "again", 1]]); }
+    else if (fu.miss) chatMiss();
+    else if (fu.asp) chatAspect(fu.asp);
+    else chatRender(chatDecide(c.q), c.q);
+    chatReveal(mine); return;
+  }
   turn.dataset.q = text;      /* 고르기 단추로 이어 답할 때도 이 질문으로 도구 속 그 자리를 엽니다 */
   /* 도구 속 내용 색인을 아직 못 불러왔으면 기다렸다가 답합니다(없으면 바로) */
-  const go = () => { chat.log = turn; chatRender(chatDecide(text), text); chatReveal(turn); };
+  const go = () => { chat.log = turn; chatRender(chatDecide(text), text); chatReveal(mine); };
   if (!SIDX) buildSearchIndex();
   if (DEEP) go(); else loadDeep().then(go);
 }
 /* 길잡이 창에 글을 넣고 묻기(예시 단추·이용 안내에서도 이 길로) */
-function askGuide(text){
+/* typed: 창에 직접 적은 말이면 앞 대화에 이어진 말인지 먼저 봅니다 */
+function askGuide(text, typed){
   text = String(text || "").trim(); if (!text) return;
-  qEl.value = text; query = text; clearEl.classList.add("on");
+  const last = chat.root.lastElementChild, ctx = typed && last && last.ctx;
+  if (!SIDX) buildSearchIndex();
+  const fu = ctx && !chat.box.hidden ? followUp(text, ctx) : null;
+  if (fu) chat.log = last;
+  query = fu ? (fu.join || ctx.q) : text;
+  /* 보낸 말은 대화로 올라가고 창은 비웁니다. 아래 도구 목록은 이 질문으로 걸러진 채 둡니다 */
+  heroEl.classList.add("answered"); $("#guide").classList.add("talking");
+  qEl.value = ""; clearEl.classList.remove("on");
   render(); saveView();
-  heroEl.classList.add("answered");
-  chatQuery(text);
+  qEl.placeholder = "이어서 물어보세요";
+  chatQuery(query, text, fu);
 }
 function chatAct(a){
   if (!chat.log) chatTurn();
   const mark = chat.log.lastElementChild;
-  if (/^(menu:|home$|again$|tplist:)/.test(a)) delete chat.log.dataset.q;   /* 메뉴로 새로 고르면 앞 질문과 끊습니다 */
+  if (/^(menu:|home$|again$|tplist:)/.test(a)){ delete chat.log.dataset.q; chat.log.ctx = null; }   /* 메뉴로 새로 고르면 앞 질문과 끊습니다 */
   const askedQ = chat.log.dataset.q || "";
   if (a.startsWith("menu:")){ const m = CHAT_MENU[+a.slice(5)]; chatSay(esc(m.label), "me"); chatRender({ type:"ask", ask:m.ask, opts:m.opts }); }
   else if (a.startsWith("go:")){ const s = siteBy(a.slice(3)); if (s){ chatSay(esc(s.m || s.tag), "me"); chatRender({ type:"tools", keys:[keyOf(s)] }, askedQ); } }
+  else if (a.startsWith("asp:")){ const b = [...chat.log.querySelectorAll("[data-ca]")].filter(x => x.dataset.ca === a).pop(); chatSay(esc(b ? b.textContent : aspectBy(a.slice(4)).label), "me"); chatAspect(a.slice(4)); }
+  else if (a === "miss"){ chatSay("찾는 게 없어요", "me"); chatMiss(); }
+  else if (a === "write"){ chatWrite(); }
   else if (a.startsWith("q:")){ askGuide(a.slice(2)); return; }
   else if (a.startsWith("tp:")){ const t = topicBy(a.slice(3)); if (t){ chatSay(esc(t.name), "me"); chatRender({ type:"topic", tp:t }); } }
   else if (a === "tplist:"){ chatSay("체험학습 중 사고", "me"); chatRender({ type:"ask", ask:"체험학습 중 어떤 사고인가요?", opts:TOPICS.map(t => [t.name, "tp:" + t.id]) }); }
@@ -3288,7 +3540,7 @@ function chatAct(a){
   else if (a === "copyall"){ $("#copyall").click(); return; }
   else if (a === "home"){ chatHome(); }
   else if (a === "again"){
-    chatSay("네, 위 창에 상황을 문장으로 적거나 아래에서 골라 주세요."); chatChips(menuChips());
+    chatSay("네, 아래 칸에 상황을 문장으로 적거나 아래에서 골라 주세요."); chatChips(menuChips());
     qEl.value = ""; query = ""; clearEl.classList.remove("on"); render(); saveView();
     focusSearch(); return;
   }
@@ -3303,7 +3555,8 @@ chat.root.addEventListener("click", e => {
   if (b){ chat.log = b.closest(".turn") || chat.log; chatAct(b.dataset.ca); }
 });
 $("#gfold").addEventListener("click", () => chatFold(!chat.box.classList.contains("folded")));
-$("#gwipe").addEventListener("click", () => { chat.root.innerHTML = ""; chat.log = null; chat.box.hidden = true; heroEl.classList.remove("answered"); qEl.focus(); });
+$("#gwipe").addEventListener("click", () => { chat.root.innerHTML = ""; chat.log = null; chat.box.hidden = true; heroEl.classList.remove("answered"); $("#guide").classList.remove("talking");
+  qEl.value = ""; query = ""; clearEl.classList.remove("on"); qEl.placeholder = "예: " + EXAMPLES[0]; render(); saveView(); qEl.focus(); });
 /* 오른쪽 아래 단추: 길잡이 창이 화면 위로 사라졌을 때만 */
 $("#chatbtn").addEventListener("click", () => focusSearch());
 if ("IntersectionObserver" in window){
@@ -3335,7 +3588,7 @@ $("#gex").innerHTML = exBtns; $("#gex").setAttribute("aria-label", "예시 질�
   const list = EXAMPLES.slice(); let i = 0;
   if (!soften()) return;
   setInterval(() => {
-    if (qEl.value || document.activeElement === qEl || document.hidden) return;
+    if (qEl.value || document.activeElement === qEl || document.hidden || $("#guide").classList.contains("talking")) return;
     i = (i + 1) % list.length; qEl.placeholder = "예: " + list[i];
   }, 4200);
 })();
@@ -3384,7 +3637,7 @@ function scrollToId(id){
 /* ── 새로고침해도 보던 자리 유지 ── */
 const KEY = "hub30.view";
 function saveView(){
-  try { sessionStorage.setItem(KEY, JSON.stringify({ q:qEl.value, p:fPart, y:window.pageYOffset })); } catch(err){}
+  try { sessionStorage.setItem(KEY, JSON.stringify({ q:query, p:fPart, y:window.pageYOffset })); } catch(err){}
 }
 function restoreView(){
   let s = null;
