@@ -95,6 +95,10 @@ a{color:inherit;}
 .g-bt{flex:1;font-size:12.5px;font-weight:700;color:var(--muted);}
 .g-bar button{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);background:none;border:1px solid transparent;border-radius:3px;padding:4px 8px;cursor:pointer;}
 .g-bar button:hover{border-color:var(--line-strong);background:#fff;}
+/* 모두 지우기: 눈에 띄게 */
+.g-bar #gwipe{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 13px;font-size:13.5px;font-weight:700;color:var(--new);background:color-mix(in srgb,var(--new) 8%,#fff);border:1.5px solid var(--new);border-radius:999px;}
+.g-bar #gwipe:hover,.g-bar #gwipe:focus-visible{background:var(--new);border-color:var(--new);color:#fff;}
+#gwipe svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .g-ans.folded .g-log{display:none;}
 .g-log{display:flex;flex-direction:column;gap:10px;}
 .turn{display:flex;flex-direction:column;gap:10px;}
@@ -656,7 +660,7 @@ kbd{display:inline-block;font-family:var(--sans);font-size:12px;font-weight:700;
         <div class="g-ex" id="gex"></div>
         <p class="g-note"><span aria-hidden="true">ⓘ</span> AI가 아닌 규칙형 안내예요. 개인정보는 적지 마세요.</p>
         <div class="g-ans" id="gans" hidden>
-          <div class="g-bar"><span class="g-bt">길잡이 대답</span><button type="button" id="gfold" aria-expanded="true">접기</button><button type="button" id="gwipe">모두 지우기</button></div>
+          <div class="g-bar"><span class="g-bt">길잡이 대답</span><button type="button" id="gfold" aria-expanded="true">접기</button><button type="button" id="gwipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>모두 지우기</button></div>
           <div class="g-log" id="chatlog" aria-live="polite"></div>
         </div>
       </section>
